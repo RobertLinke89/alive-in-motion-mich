@@ -1,2 +1,2 @@
 # Current work
-No open tasks. Cinematic redesign, desktop and phone checks, program details, FAQ, and original booking destinations verified.
+Keine offenen Aufgaben. Helle Gestaltung und Natur-Tanzmotiv auf Desktop und Handy geprüft.

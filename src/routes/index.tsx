@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { ArrowUpRight, ArrowDown, Plus, Minus, Menu, X, MoveUpRight } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
-import hero from "@/assets/alive-couple.jpg.asset.json";
+import hero from "@/assets/nature-dance-couple.jpg.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
@@ -49,7 +49,7 @@ function Index() {
       {menuOpen && <nav className="mobile-nav" aria-label="Mobile Navigation">{[["Die Philosophie", "#philosophie"], ["Die 3 Säulen", "#saeulen"], ["Michél", "#michel"]].map(([label, url]) => <a key={url} href={url} onClick={() => setMenuOpen(false)}>{label}<ArrowUpRight /></a>)}</nav>}
       <main>
         <section className="hero" aria-labelledby="hero-title">
-          <img className="hero-photo" src={hero.url} alt="Ein Paar läuft gemeinsam auf einem vulkanischen Bergrücken im glühenden Sonnenuntergang" width={1792} height={1008} fetchPriority="high" />
+          <img className="hero-photo" src={hero.url} alt="Ein Paar verbindet Tanzfitness und freies Körpergewichtstraining auf einer Wiese am Bergsee" width={1792} height={1008} fetchPriority="high" />
           <div className="hero-shade" />
           <div className="hero-topline"><span><i /> PERFORMANCE COACHING MIT MICHÉL MEIER</span><span className="hero-coordinate">KÖRPER. KOPF. LEBEN.</span></div>
           <div className="hero-content"><p className="eyebrow">NICHT NUR FUNKTIONIEREN.</p><h1 id="hero-title">SPÜR, DASS<br />DU <em>LEBST.</em></h1><p className="hero-description">Mehr Energie. Freie Bewegung. Ein klarer Kopf.<br />Dein Körper ist nicht dein Limit. Er ist dein Anfang.</p><a className="button-primary" href={whatsapp} target="_blank" rel="noreferrer">Dein erster Schritt <ArrowUpRight size={21} /></a><span className="hero-note">Kostenloses Erstgespräch. Echt. Unverbindlich.</span></div>
