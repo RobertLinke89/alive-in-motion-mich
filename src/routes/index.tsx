@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { ArrowUpRight, ArrowDown, Plus, Minus, Menu, X, MoveUpRight } from "lucide-react";
+import { ArrowUpRight, Plus, Minus, Menu, X, MoveUpRight } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import hero from "@/assets/michel-erfurt.jpg.asset.json";
 
@@ -53,7 +53,6 @@ function Index() {
           <div className="hero-shade" />
           <div className="hero-topline"><span><i /> PERFORMANCE COACHING MIT MICHÉL MEIER</span><span className="hero-coordinate">KÖRPER. KOPF. LEBEN.</span></div>
           <div className="hero-content"><p className="eyebrow">NICHT NUR FUNKTIONIEREN.</p><h1 id="hero-title">SPÜR, DASS<br />DU <em>LEBST.</em></h1><p className="hero-description">Mehr Energie. Freie Bewegung. Ein klarer Kopf.<br />Dein Körper ist nicht dein Limit. Er ist dein Anfang.</p><a className="button-primary" href={whatsapp} target="_blank" rel="noreferrer">Dein erster Schritt <ArrowUpRight size={21} /></a><span className="hero-note">Kostenloses Erstgespräch. Echt. Unverbindlich.</span></div>
-          <div className="hero-bottom"><a href="#philosophie"><span>ES STECKT MEHR IN DIR.</span><ArrowDown size={17} /></a><span>FOOD <span className="tiny-cross">×</span> MOVE <span className="tiny-cross">×</span> REPEAT</span><span className="hero-index">01 — 03</span></div>
         </section>
         <div className="statement-strip"><span>WENIGER AUTOPILOT.</span><span className="strip-star">✳</span><span>MEHR GÄNSEHAUT.</span><span className="strip-star">✳</span><span>MEHR DU.</span><span className="strip-star">✳</span><span>FOOD. MOVE. REPEAT.</span></div>
         <section className="philosophy section-wrap" id="philosophie"><div className="section-kicker"><span className="accent-line" /> DIE PHILOSOPHIE</div><div className="philosophy-grid"><h2>DU BIST NICHT HIER,<br />UM NUR <span className="outline-type">ZU</span><br /><span className="outline-type">FUNKTIONIEREN.</span></h2><div className="philosophy-copy"><span className="small-star">✳</span><p>Du bist hier, um zu fühlen.<br />Um dich zu bewegen. Um das<br />Leben in dir laut werden zu lassen.</p><p className="body-copy">Gesundheit ist kein Häkchen auf deiner To-do-Liste. Sie ist das Fundament für alles, was du sein kannst. Wir verbinden Ernährung, Bewegung und Mindset. Nicht für einen perfekten Körper. Für ein Leben, das sich nach dir anfühlt.</p><a className="text-link" href="#saeulen">Entdecke das M³ Prinzip <ArrowUpRight size={18} /></a></div></div></section>
