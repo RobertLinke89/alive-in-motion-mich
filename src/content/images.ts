@@ -34,3 +34,9 @@ export function imageProps(path: string, sizes = "(max-width: 600px) max(100vw, 
     ...(list ? { srcSet: list.map((item) => `${item.url} ${item.width}w`).join(", "), sizes } : {}),
   };
 }
+
+/** Share cards need an absolute public URL; asset pointers may be root-relative. */
+export function shareImage(path: string) {
+  const url = img(path);
+  return url ? new URL(url, "https://alive-in-motion-mich.lovable.app").href : "";
+}

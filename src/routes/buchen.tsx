@@ -1,4 +1,4 @@
-import { img } from "@/content/images";
+import { shareImage } from "@/content/images";
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { contact } from "@/content/content";
@@ -14,8 +14,8 @@ export const Route = createFileRoute("/buchen")({
     { property: "og:description", content: "Täglicher direkter Zugriff auf Michél Meier: 30 Tage 1:1 Begleitung über Stoffwechsel, Biomechanik und Regeneration." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
-    { property: "og:image", content: img("/images/michel-portrait.jpg") },
-    { name: "twitter:image", content: img("/images/michel-portrait.jpg") },
+    { property: "og:image", content: shareImage("/images/michel-portrait.jpg") },
+    { name: "twitter:image", content: shareImage("/images/michel-portrait.jpg") },
   ] }),
   component: Booking,
 });

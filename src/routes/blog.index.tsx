@@ -1,4 +1,4 @@
-import { img } from "@/content/images";
+import { shareImage } from "@/content/images";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { pillars } from "@/content/content";
@@ -14,8 +14,8 @@ export const Route = createFileRoute("/blog/")({
     { property: "og:description", content: "Kein Hype. Reine Biologie. Texte aus der Praxis von Michél Meier." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
-    { property: "og:image", content: img("/images/blog-fundament.jpg") },
-    { name: "twitter:image", content: img("/images/blog-fundament.jpg") },
+    { property: "og:image", content: shareImage("/images/blog-fundament.jpg") },
+    { name: "twitter:image", content: shareImage("/images/blog-fundament.jpg") },
   ] }),
   component: Blog,
 });

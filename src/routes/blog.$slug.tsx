@@ -2,7 +2,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { pillars } from "@/content/content";
 import { posts } from "@/content/posts";
-import { img, imageProps } from "@/content/images";
+import { shareImage, imageProps } from "@/content/images";
 import { CtaBand, formatDate, Kicker, PageError, PageNotFound, PostCard } from "@/components/site";
 
 export const Route = createFileRoute("/blog/$slug")({
@@ -20,7 +20,7 @@ export const Route = createFileRoute("/blog/$slug")({
       { title }, { name: "description", content: description },
       { property: "og:title", content: title }, { property: "og:description", content: description },
       { property: "og:type", content: "article" }, { name: "twitter:card", content: "summary_large_image" },
-      ...(post ? [{ property: "og:image", content: img(post.image) }, { name: "twitter:image", content: img(post.image) }] : []),
+      ...(post ? [{ property: "og:image", content: shareImage(post.image) }, { name: "twitter:image", content: shareImage(post.image) }] : []),
       ...(post ? [] : [{ name: "robots", content: "noindex" }]),
     ] };
   },

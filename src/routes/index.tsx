@@ -17,8 +17,8 @@ export const Route = createFileRoute("/")({
     { property: "og:description", content: "Drei Säulen. Ein System. Leistung beginnt mit Gesundheit." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
-    { property: "og:image", content: hero.url },
-    { name: "twitter:image", content: hero.url },
+    { property: "og:image", content: new URL(hero.url, "https://alive-in-motion-mich.lovable.app").href },
+    { name: "twitter:image", content: new URL(hero.url, "https://alive-in-motion-mich.lovable.app").href },
   ] }),
   component: Index,
 });

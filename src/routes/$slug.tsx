@@ -3,7 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import { contact, audience, audits, compass, faqs, modules, pillars, startProof, wa } from "@/content/content";
 import { posts } from "@/content/posts";
 import { byTier } from "@/content/tierSort";
-import { img, imageProps } from "@/content/images";
+import { shareImage, imageProps } from "@/content/images";
 import { resolveSlug } from "@/content/resolve";
 import { CtaBand, CtaRow, Faq, Kicker, OfferCard, PageError, PageHero, PageNotFound, PostCard, type Module, type Pillar } from "@/components/site";
 
@@ -24,7 +24,7 @@ export const Route = createFileRoute("/$slug")({
       { title }, { name: "description", content: description },
       { property: "og:title", content: title }, { property: "og:description", content: description },
       { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" },
-      ...((pillar || module) ? [{ property: "og:image", content: img((pillar ?? module)!.image) }, { name: "twitter:image", content: img((pillar ?? module)!.image) }] : []),
+      ...((pillar || module) ? [{ property: "og:image", content: shareImage((pillar ?? module)!.image) }, { name: "twitter:image", content: shareImage((pillar ?? module)!.image) }] : []),
       ...(pillar || module ? [] : [{ name: "robots", content: "noindex" }]),
     ] };
   },

@@ -6,7 +6,7 @@ import { getRouterInstance } from "@tanstack/react-start";
 import { isSitemapRouteIncluded, sitemapPathForLocation, sitemapStaticPaths, sitemapXML, type SitemapEntry } from "@/lib/sitemap";
 
 // TODO: If empty, configure the public site origin before publishing.
-const BASE_URL = "https://m3-performance.com";
+const BASE_URL = "https://alive-in-motion-mich.lovable.app";
 
 export const Route = createFileRoute("/sitemap.xml")({
   staticData: { sitemap: false },

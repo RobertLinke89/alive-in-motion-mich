@@ -1,4 +1,4 @@
-import { img } from "@/content/images";
+import { shareImage } from "@/content/images";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { contact, wa } from "@/content/content";
@@ -14,8 +14,8 @@ export const Route = createFileRoute("/kontakt")({
     { property: "og:description", content: "20 Minuten Einordnung, Priorität und nächster Schritt. Unverbindlich per WhatsApp, Telefon oder Video." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
-    { property: "og:image", content: img("/images/moodboard/mood-pushup.jpg") },
-    { name: "twitter:image", content: img("/images/moodboard/mood-pushup.jpg") },
+    { property: "og:image", content: shareImage("/images/moodboard/mood-pushup.jpg") },
+    { name: "twitter:image", content: shareImage("/images/moodboard/mood-pushup.jpg") },
   ] }),
   component: Contact,
 });

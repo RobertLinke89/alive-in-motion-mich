@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://m3-performance.com/sitemap.xml
+Sitemap: https://alive-in-motion-mich.lovable.app/sitemap.xml
