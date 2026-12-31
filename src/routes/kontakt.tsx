@@ -1,0 +1,47 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowUpRight } from "lucide-react";
+import { contact, wa } from "@/content/content";
+import { CtaRow, Kicker, PageHero } from "@/components/site";
+
+export const Route = createFileRoute("/kontakt")({
+  head: () => ({ meta: [
+    { title: "Kontakt — Erstgespräch mit Michél | M³" },
+    { name: "description", content: "20 Minuten Einordnung, Priorität und nächster Schritt. Unverbindlich per WhatsApp, Telefon oder Video." },
+    { property: "og:title", content: "Kontakt — Erstgespräch mit Michél | M³" },
+    { property: "og:description", content: "20 Minuten Einordnung, Priorität und nächster Schritt. Unverbindlich per WhatsApp, Telefon oder Video." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary_large_image" },
+  ] }),
+  component: Contact,
+});
+
+const steps = [
+  { t: "Nachricht", d: "Du schreibst kurz, wo es gerade hakt. Kein Formular. Kein Fragebogen vorab." },
+  { t: "Gespräch", d: "Wir prüfen ehrlich, ob M³ der richtige Hebel ist. Danach eine erste Einschätzung." },
+  { t: "Nächster Schritt", d: "Die passende Säule oder das passende Modul. Du entscheidest. Kein Druck." },
+];
+
+function Contact() {
+  return (
+    <>
+      <PageHero kicker="KONTAKT" title="Erstgespräch mit Michél." lead="20 Minuten. Einordnung, Priorität, nächster Schritt. Unverbindlich — per WhatsApp, Telefon oder Video." image="/images/moodboard/mood-pushup.jpg" alt="Michél Meier beim Training">
+        <CtaRow waLabel="WhatsApp öffnen" />
+      </PageHero>
+      <section className="section-wrap block-plain grid-2">
+        <div className="tile tile-accent"><span className="tile-badge">DIREKTKONTAKT</span><h3>Schnell &amp; Unverbindlich</h3><p>Wähle deinen bevorzugten Kanal – direkt und persönlich mit Michél:</p>
+          <div className="channels">
+            <a href={wa.talk} target="_blank" rel="noreferrer">WhatsApp: Erstgespräch <ArrowUpRight size={17} /></a>
+            <a href={`tel:+${contact.phone}`}>Telefon: +49 176 99016640 <ArrowUpRight size={17} /></a>
+            <a href={contact.instagram} target="_blank" rel="noreferrer">Instagram: @michelmeiermoves <ArrowUpRight size={17} /></a>
+          </div>
+          <p><strong>→ Antwort meist innerhalb weniger Stunden</strong></p>
+        </div>
+        <div className="tile"><span className="tile-badge">STANDORTBESTIMMUNG</span><h3>Bereit für deine Standortbestimmung?</h3><p>Sichere dir dein 30-Minuten-Orientierungsgespräch mit Michél — oder sieh dir die 1:1 Begleitung an.</p><Link className="text-link" to="/buchen">Booking <ArrowUpRight size={17} /></Link></div>
+      </section>
+      <section className="section-wrap block">
+        <Kicker>ABLAUF</Kicker><h2 className="block-title">SO LÄUFT ES AB.</h2><p className="page-text">Kein Verkaufsdruck. Ein ehrliches Gespräch auf Augenhöhe, um deine Ist-Situation zu verstehen.</p>
+        <ol className="steps">{steps.map((s, i) => <li key={s.t}><span>SCHRITT 0{i + 1}</span><h3>{s.t}</h3><p>{s.d}</p></li>)}</ol>
+      </section>
+    </>
+  );
+}

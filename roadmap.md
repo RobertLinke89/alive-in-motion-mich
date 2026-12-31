@@ -1,3 +1,6 @@
 # Current work
-- [x] „Körper. Kopf. Leben.“ aus dem Titelbild entfernen.
-- [x] Alle Bilder farbkräftig gestalten und auf Desktop sowie Handy prüfen.
+Keine offenen Aufgaben. Inhalte und Seitenstruktur aus dem Repo M3-2026/Webseite sind übernommen (nur Deutsch); Desktop und Handy geprüft.
+
+# Offen beim Nutzer
+- Datenschutztext nennt noch Vercel als Hoster und die Schrift „Plus Jakarta Sans“ — bitte prüfen lassen.
+- Englische Sprachversion aus dem Repo ist nicht übernommen.
