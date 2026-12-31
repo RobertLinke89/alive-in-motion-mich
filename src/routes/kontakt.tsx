@@ -1,9 +1,12 @@
+import { img } from "@/content/images";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { contact, wa } from "@/content/content";
+import { ContactForm } from "@/components/contact-form";
 import { CtaRow, Kicker, PageHero } from "@/components/site";
 
 export const Route = createFileRoute("/kontakt")({
+  staticData: { sitemap: true },
   head: () => ({ meta: [
     { title: "Kontakt — Erstgespräch mit Michél | M³" },
     { name: "description", content: "20 Minuten Einordnung, Priorität und nächster Schritt. Unverbindlich per WhatsApp, Telefon oder Video." },
@@ -11,12 +14,14 @@ export const Route = createFileRoute("/kontakt")({
     { property: "og:description", content: "20 Minuten Einordnung, Priorität und nächster Schritt. Unverbindlich per WhatsApp, Telefon oder Video." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
+    { property: "og:image", content: img("/images/moodboard/mood-pushup.jpg") },
+    { name: "twitter:image", content: img("/images/moodboard/mood-pushup.jpg") },
   ] }),
   component: Contact,
 });
 
 const steps = [
-  { t: "Nachricht", d: "Du schreibst kurz, wo es gerade hakt. Kein Formular. Kein Fragebogen vorab." },
+  { t: "Nachricht", d: "Du schreibst kurz, wo es gerade hakt. Direkt per WhatsApp oder über die kurze Anfrage." },
   { t: "Gespräch", d: "Wir prüfen ehrlich, ob M³ der richtige Hebel ist. Danach eine erste Einschätzung." },
   { t: "Nächster Schritt", d: "Die passende Säule oder das passende Modul. Du entscheidest. Kein Druck." },
 ];
@@ -38,6 +43,7 @@ function Contact() {
         </div>
         <div className="tile"><span className="tile-badge">STANDORTBESTIMMUNG</span><h3>Bereit für deine Standortbestimmung?</h3><p>Sichere dir dein 30-Minuten-Orientierungsgespräch mit Michél — oder sieh dir die 1:1 Begleitung an.</p><Link className="text-link" to="/buchen">Booking <ArrowUpRight size={17} /></Link></div>
       </section>
+      <ContactForm source="contact" />
       <section className="section-wrap block">
         <Kicker>ABLAUF</Kicker><h2 className="block-title">SO LÄUFT ES AB.</h2><p className="page-text">Kein Verkaufsdruck. Ein ehrliches Gespräch auf Augenhöhe, um deine Ist-Situation zu verstehen.</p>
         <ol className="steps">{steps.map((s, i) => <li key={s.t}><span>SCHRITT 0{i + 1}</span><h3>{s.t}</h3><p>{s.d}</p></li>)}</ol>

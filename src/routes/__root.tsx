@@ -33,10 +33,10 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          This page didn't load
+          Diese Seite konnte nicht geladen werden
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          Something went wrong on our end. You can try refreshing or head back home.
+          Bitte versuche es erneut oder gehe zurück zur Startseite.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button
@@ -46,13 +46,13 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
             }}
             className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
-            Try again
+            Erneut versuchen
           </button>
           <a
             href="/"
             className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
           >
-            Go home
+            Zur Startseite
           </a>
         </div>
       </div>
@@ -61,6 +61,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  staticData: { sitemap: false },
   head: () => ({
     // Replace these placeholders with the app's name and description when first building the app.
     // Each content route, / included, must still set its own head(). Never add og:image or
@@ -113,7 +114,13 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <div className="site-shell">
+      <div className="site-shell" onClick={(event) => {
+        const link = (event.target as Element).closest("a");
+        if (!link || link.textContent?.includes("Mit Michél besprechen")) return;
+        const href = link.getAttribute("href") ?? "";
+        const channel = href.startsWith("https://wa.me/") ? "whatsapp" : href.startsWith("https://cal.com/") ? "calendar" : href.startsWith("tel:") ? "phone" : null;
+        if (channel) window.__lovableEvents?.track?.("project.contact_clicked", { channel, source: "site", offer: "none" });
+      }}>
         <ClientOnly fallback={null}><Suspense fallback={null}><SiteScene /></Suspense></ClientOnly>
         <SiteMotion />
         <SiteHeader />

@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "events": {
+    "project.contact_clicked": {
+      "event_schema_version": 1,
+      "description": "Ein Besucher öffnet WhatsApp, den Kalender oder den Telefonkontakt; dies ist noch keine Buchung.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "channel": {
+            "type": "string"
+          },
+          "offer": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "channel",
+          "source",
+          "offer"
+        ],
+        "type": "object"
+      }
+    },
+    "project.finder_submitted": {
+      "event_schema_version": 1,
+      "description": "Ein Besucher sendet ein Ziel an den Bewegungsfinder; kein Zieltext wird in der Messung erfasst.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {},
+        "type": "object"
+      }
+    }
+  }
+}

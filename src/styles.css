@@ -406,3 +406,25 @@ section.grid-2 { margin-top: 0; }
 .scroll-progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; background: var(--primary); transform: scaleX(0); transform-origin: 0 50%; z-index: 40; pointer-events: none; }
 .is-revealing { transition: none !important; will-change: transform, opacity; }
 @media(max-width:700px) { .scene-canvas { opacity: .5; } }
+
+/* Short, genuine enquiries; never a simulated booking. */
+.inquiry-section { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 60px; align-items: start; }
+.inquiry-panel { padding: 32px; border: 1px solid var(--border); background: var(--card); }
+.inquiry-panel form { display: grid; gap: 20px; }
+.inquiry-panel label, .inquiry-panel legend { font-size: 13px; line-height: 1.6; font-weight: 500; }
+.inquiry-panel fieldset { border: 0; padding: 0; display: grid; gap: 12px; }
+.inquiry-panel legend { margin-bottom: 12px; font-weight: 700; }
+.inquiry-panel input:not([type=radio]):not([type=checkbox]), .inquiry-panel textarea { display: block; width: 100%; margin-top: 8px; padding: 13px; border: 1px solid var(--border); background: var(--background); font: inherit; font-size: 16px; color: var(--foreground); }
+.inquiry-panel textarea { resize: vertical; }
+.inquiry-panel input:focus-visible, .inquiry-panel textarea:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+.inquiry-fields { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 16px; }
+.inquiry-choice { display: flex; gap: 10px; align-items: flex-start; }
+.inquiry-choice input { margin-top: 4px; accent-color: var(--primary); flex-shrink: 0; }
+.inquiry-choice a { text-decoration: underline; text-underline-offset: 3px; }
+.inquiry-trap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.inquiry-panel .button-primary { margin-top: 0; justify-self: start; }
+.inquiry-panel .button-primary:disabled { cursor: wait; opacity: .6; }
+.inquiry-panel h3 { font-size: 32px; }
+.inquiry-panel p { font-size: 13px; line-height: 1.7; margin-top: 12px; }
+@media(max-width:900px) { .inquiry-section { grid-template-columns: minmax(0,1fr); gap: 30px; } }
+@media(max-width:600px) { .inquiry-panel { padding: 22px; } .inquiry-fields { grid-template-columns: minmax(0,1fr); } }

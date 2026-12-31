@@ -7,7 +7,7 @@ import { wa } from "@/content/content";
 import { imageProps } from "@/content/images";
 import { Kicker } from "@/components/site";
 import { findMovement } from "@/lib/finder.functions";
-import { findOption, GOAL_MAX, GOAL_MIN } from "@/lib/finder";
+import { findOption, finderWhatsApp, GOAL_MAX, GOAL_MIN } from "@/lib/finder";
 
 const ideas = [
   "Ich bin ständig müde, obwohl ich genug schlafe.",
@@ -51,6 +51,7 @@ export function MovementFinder() {
   function submit(event: FormEvent) {
     event.preventDefault();
     if (tooShort || finder.isPending) return;
+    window.__lovableEvents?.track?.("project.finder_submitted");
     finder.mutate(trimmed);
   }
 
@@ -86,9 +87,10 @@ export function MovementFinder() {
                 <p className="finder-kicker">{pick.kicker}</p>
                 <p>{answer.reason}</p>
                 <p className="finder-step"><strong>Dein erster Schritt</strong>{answer.firstStep}</p>
+                <p className="finder-note">Beim Öffnen von WhatsApp werden dein abgesendetes Ziel und diese Empfehlung in die Nachricht übernommen. Du kannst sie vor dem Senden bearbeiten.</p>
                 <div className="finder-links">
                   <Link className="button-primary" to="/$slug" params={{ slug: pick.slug }}>{pick.kind === "pillar" ? "Säule öffnen" : "Angebot ansehen"} <ArrowUpRight size={19} /></Link>
-                  <a className="text-link" href={wa.talk} target="_blank" rel="noreferrer">Mit Michél besprechen <ArrowUpRight size={17} /></a>
+                  <a className="text-link" href={finderWhatsApp(finder.variables ?? "", pick.title)} onClick={() => window.__lovableEvents?.track?.("project.contact_clicked", { channel: "whatsapp", source: "finder", offer: pick.slug })} target="_blank" rel="noreferrer">Mit Michél besprechen <ArrowUpRight size={17} /></a>
                 </div>
                 {second && <p className="finder-second">Auch passend: <Link to="/$slug" params={{ slug: second.slug }}>{second.title}</Link></p>}
               </div>

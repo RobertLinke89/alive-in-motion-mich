@@ -1,3 +1,4 @@
+import { img } from "@/content/images";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { pillars } from "@/content/content";
@@ -5,6 +6,7 @@ import { posts } from "@/content/posts";
 import { CtaBand, Kicker, PageHero, PostCard } from "@/components/site";
 
 export const Route = createFileRoute("/blog/")({
+  staticData: { sitemap: true },
   head: () => ({ meta: [
     { title: "Journal — Aus dem System | M³ Michél Meier" },
     { name: "description", content: "Texte zu Stoffwechsel, Bewegung und mentaler Leistung — warum M³ in dieser Reihenfolge arbeitet." },
@@ -12,6 +14,8 @@ export const Route = createFileRoute("/blog/")({
     { property: "og:description", content: "Kein Hype. Reine Biologie. Texte aus der Praxis von Michél Meier." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
+    { property: "og:image", content: img("/images/blog-fundament.jpg") },
+    { name: "twitter:image", content: img("/images/blog-fundament.jpg") },
   ] }),
   component: Blog,
 });

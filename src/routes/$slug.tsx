@@ -1,13 +1,14 @@
 import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
-import { audience, audits, compass, faqs, modules, pillars, startProof, wa } from "@/content/content";
+import { contact, audience, audits, compass, faqs, modules, pillars, startProof, wa } from "@/content/content";
 import { posts } from "@/content/posts";
 import { byTier } from "@/content/tierSort";
-import { imageProps } from "@/content/images";
+import { img, imageProps } from "@/content/images";
 import { resolveSlug } from "@/content/resolve";
 import { CtaBand, CtaRow, Faq, Kicker, OfferCard, PageError, PageHero, PageNotFound, PostCard, type Module, type Pillar } from "@/components/site";
 
 export const Route = createFileRoute("/$slug")({
+  staticData: { sitemap: true },
   loader: ({ params }) => {
     const found = resolveSlug(params.slug);
     if (!found) throw notFound();
@@ -23,6 +24,7 @@ export const Route = createFileRoute("/$slug")({
       { title }, { name: "description", content: description },
       { property: "og:title", content: title }, { property: "og:description", content: description },
       { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" },
+      ...((pillar || module) ? [{ property: "og:image", content: img((pillar ?? module)!.image) }, { name: "twitter:image", content: img((pillar ?? module)!.image) }] : []),
       ...(pillar || module ? [] : [{ name: "robots", content: "noindex" }]),
     ] };
   },
@@ -128,7 +130,7 @@ function ModuleView({ module }: { module: Module }) {
         <CtaRow waHref={module.wa} />
       </PageHero>
       <section className="section-wrap block-plain grid-2">
-        <div className="tile tile-accent"><span className="tile-badge">DAS RESULTAT</span><h3>{module.outcome}</h3><p><strong>Investition: {module.priceLabel}</strong></p></div>
+        <div className="tile tile-accent"><span className="tile-badge">DAS RESULTAT</span><h3>{module.outcome}</h3><p><strong>Investition: {module.priceLabel === "Kostenlos" ? "Kostenlos" : "Individuell nach Umfang"}</strong></p><p>Umfang und Preis werden vor einer Zusammenarbeit persönlich abgestimmt.</p></div>
         <div className="tile"><span className="tile-badge">FÜR WEN</span><h3>Wenn das hier sitzt, sitzt das Modul.</h3><ul className="check-list">{module.forWhom.map((f) => <li key={f}><ArrowUpRight size={17} />{f}</li>)}</ul><p>→ Persönliche Begleitung durch Michél</p></div>
       </section>
       <section className="section-wrap block">

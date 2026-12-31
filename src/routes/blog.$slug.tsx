@@ -2,10 +2,11 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { pillars } from "@/content/content";
 import { posts } from "@/content/posts";
-import { imageProps } from "@/content/images";
+import { img, imageProps } from "@/content/images";
 import { CtaBand, formatDate, Kicker, PageError, PageNotFound, PostCard } from "@/components/site";
 
 export const Route = createFileRoute("/blog/$slug")({
+  staticData: { sitemap: true },
   loader: ({ params }) => {
     const post = posts.find((p) => p.slug === params.slug);
     if (!post) throw notFound();
@@ -19,6 +20,7 @@ export const Route = createFileRoute("/blog/$slug")({
       { title }, { name: "description", content: description },
       { property: "og:title", content: title }, { property: "og:description", content: description },
       { property: "og:type", content: "article" }, { name: "twitter:card", content: "summary_large_image" },
+      ...(post ? [{ property: "og:image", content: img(post.image) }, { name: "twitter:image", content: img(post.image) }] : []),
       ...(post ? [] : [{ name: "robots", content: "noindex" }]),
     ] };
   },

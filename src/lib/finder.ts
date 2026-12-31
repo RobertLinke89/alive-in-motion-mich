@@ -1,4 +1,4 @@
-import { modules, pillars } from "@/content/content";
+import { contact, modules, pillars } from "@/content/content";
 
 /** Longest goal description a visitor can send to the finder. */
 export const GOAL_MAX = 500;
@@ -51,3 +51,8 @@ export function checkAnswer(raw: unknown): FinderAnswer | null {
 }
 
 export type FinderResult = { ok: true; answer: FinderAnswer } | { ok: false; error: string };
+
+/** Use the goal submitted for this result, not later edits in the textarea. */
+export function finderWhatsApp(goal: string, title: string) {
+  return contact.wa(`Hallo Michél, ich möchte mein Finder-Ergebnis mit dir besprechen.\n\nMein Ziel: ${goal.trim()}\nEmpfehlung: ${title}\n\nWas wäre mein nächster Schritt?`);
+}

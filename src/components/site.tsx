@@ -31,7 +31,7 @@ export function SiteHeader() {
       <header className="site-header">
         <Link className="wordmark" to="/" aria-label="M³ Startseite" onClick={close}>M<sup>3</sup></Link>
         <nav className="desktop-nav" aria-label="Hauptnavigation">{!open && links}</nav>
-        <Link className="header-book" to="/buchen" onClick={close}>Booking <ArrowUpRight size={17} /></Link>
+        <Link className="header-book" to="/buchen" onClick={close}>Erstgespräch <ArrowUpRight size={17} /></Link>
         <button className="mobile-toggle" aria-label={open ? "Menü schließen" : "Menü öffnen"} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button>
       </header>
       {open && <nav className="mobile-nav" aria-label="Mobile Navigation">{links}</nav>}
@@ -57,7 +57,7 @@ export function SiteFooter() {
           <h2>Kontakt</h2>
           <a href={wa.talk} target="_blank" rel="noreferrer">WhatsApp Erstgespräch</a>
           <Link to="/kontakt">Kontakt</Link>
-          <Link to="/buchen">Booking</Link>
+          <Link to="/buchen">Erstgespräch & Begleitung</Link>
           <Link to="/ueber-mich">Über Michél</Link>
         </nav>
         <nav aria-label="Social Media">

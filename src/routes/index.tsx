@@ -9,6 +9,7 @@ import { Faq, Kicker, OfferCard, PostCard } from "@/components/site";
 import { MovementFinder } from "@/components/movement-finder";
 
 export const Route = createFileRoute("/")({
+  staticData: { sitemap: true },
   head: () => ({ meta: [
     { title: "M³ — Spür, dass du lebst. | Michél Meier" },
     { name: "description", content: "Food. Move. Repeat. Stoffwechsel, Bewegung und mentale Routinen als ein System. Performance Coaching mit Michél Meier." },
@@ -16,6 +17,8 @@ export const Route = createFileRoute("/")({
     { property: "og:description", content: "Drei Säulen. Ein System. Leistung beginnt mit Gesundheit." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
+    { property: "og:image", content: hero.url },
+    { name: "twitter:image", content: hero.url },
   ] }),
   component: Index,
 });
@@ -38,7 +41,7 @@ function Index() {
       <section className="pillars section-wrap" id="saeulen"><div className="section-heading"><div><Kicker>DREI SÄULEN. EIN SYSTEM.</Kicker><h2>SO ARBEITET<br /><span className="muted-heading">MICHÉL.</span></h2></div><p>Alles hängt zusammen.<br />Dein nächster Schritt beginnt dort,<br />wo dein Körper dich braucht.</p></div><div className="pillar-grid">{cards.map((p, index) => <Link className={`pillar-card pillar-${index}`} key={p.slug} to="/$slug" params={{ slug: p.slug }} aria-label={`${p.mark} ${p.title} entdecken`}><img {...imageProps(p.image, "(max-width: 600px) 90vw, 30vw")} alt={p.subtitle} loading="lazy" /><div className="card-shade" /><div className="card-top"><span>{p.mark}</span><span>{p.number} / 03</span></div><div className="card-bottom"><p>{p.label}</p><h3>{p.title}<span className="card-arrow"><ArrowUpRight size={25} /></span></h3><span className="card-subtitle">{p.subtitle}</span><div className="card-explore">Säule öffnen <ArrowUpRight size={16} /></div></div></Link>)}</div><div className="pillars-foot"><span>KEINE SCHABLONE. KEIN QUICK FIX. DEIN SYSTEM.</span><span>Leistung durch Gesundheit. <span className="text-primary">Nicht umgekehrt.</span></span></div></section>
       <MovementFinder />
       <section className="block section-wrap" id="module">
-        <div className="section-heading"><div><Kicker>ANGEBOTE NACH SÄULE</Kicker><h2>DEINE MÖGLICHKEITEN<br /><span className="muted-heading">MIT M³.</span></h2></div><p>Ein Baukasten von kostenlos bis High Ticket.<br />Einstieg leicht, Vertiefung klar —<br />in M¹, M² und M³.</p></div>
+        <div className="section-heading"><div><Kicker>ANGEBOTE NACH SÄULE</Kicker><h2>DEINE MÖGLICHKEITEN<br /><span className="muted-heading">MIT M³.</span></h2></div><p>Kostenlos orientieren. Individuell begleiten.<br />Umfang und Preis klären wir persönlich —<br />in M¹, M² und M³.</p></div>
         {pillars.map((pillar) => (
           <div className="module-group" key={pillar.id}>
             <div className="module-group-head"><h3><em>{pillar.mark}</em> {pillar.name}</h3><Link className="text-link" to="/$slug" params={{ slug: pillar.slug }}>Säule öffnen <ArrowUpRight size={17} /></Link></div>

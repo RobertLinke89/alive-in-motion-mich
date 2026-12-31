@@ -5,6 +5,7 @@ import { byTier } from "@/content/tierSort";
 import { Kicker } from "@/components/site";
 
 export const Route = createFileRoute("/sitemap")({
+  staticData: { sitemap: false },
   head: () => ({ meta: [
     { title: "Sitemap — Alle Säulen, Module und Eingänge | M³" },
     { name: "description", content: "Alle Säulen, Module und Eingänge des M³ Systems – ohne Umwege." },

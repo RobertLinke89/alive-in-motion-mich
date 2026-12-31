@@ -58,7 +58,7 @@ export const legal: Record<"imprint" | "privacy", LegalPage> = {
     privacy: {
       eyebrow: 'Rechtliches',
       title: 'Datenschutz',
-      lead: 'Diese Erklärung beschreibt, welche Daten beim Besuch von m3-performance.com verarbeitet werden — und welche nicht.',
+      lead: 'Diese Erklärung beschreibt, welche Daten beim Besuch dieser M³ Website verarbeitet werden — und welche nicht.',
       sections: [
         {
           h: 'Verantwortlicher',
@@ -69,7 +69,7 @@ export const legal: Record<"imprint" | "privacy", LegalPage> = {
         {
           h: 'Welche Daten wir verarbeiten',
           p: [
-            'Diese Website hat kein Kontaktformular, kein Newsletter-Abo und kein eigenes Nutzerkonto. Du kannst Angebote lesen, ohne uns personenbezogene Daten zu hinterlassen.',
+            'Diese Website bietet ein Anfrageformular, aber kein Newsletter-Abo und kein eigenes Nutzerkonto. Für eine Anfrage verarbeiten wir Name, E-Mail-Adresse, optional Telefon, Anliegen und den gewählten Einstieg. Die Angaben werden in Lovable Cloud gespeichert und zur Bearbeitung an den Projektinhaber gemeldet. Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO (vorvertragliche Kommunikation). Bitte übermittle keine Gesundheitsbefunde oder anderen sensiblen Angaben.',
             'Wenn du per WhatsApp, Telefon oder Instagram Kontakt aufnimmst, verarbeiten wir die Daten, die du uns dabei mitteilst — Name, Nummer, Anliegen — um das Gespräch zu führen und, falls gewünscht, eine Zusammenarbeit vorzubereiten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Anbahnung oder Erfüllung eines Vertrags) bzw. Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer nachvollziehbaren Kommunikation).',
           ],
         },
@@ -89,13 +89,8 @@ export const legal: Record<"imprint" | "privacy", LegalPage> = {
           h: 'KI-Bewegungsfinder',
           p: [
             'Wenn du den KI-Bewegungsfinder nutzt, wird der von dir eingegebene Text zu deinem Ziel oder deinem Anliegen an den Lovable AI Gateway übermittelt und dort von einem KI-Modell verarbeitet, um dir eine passende Säule oder ein passendes Modul vorzuschlagen. Die Verarbeitung erfolgt nur, wenn du den Finder absendest.',
+            'Wenn du anschließend „Mit Michél besprechen“ öffnest, werden dein abgesendetes Ziel und die Empfehlung in einen WhatsApp-Link übernommen. Damit gelangt der Text beim Öffnen zu WhatsApp. Du entscheidest dort selbst, ob du die Nachricht bearbeitest oder sendest.',
             'Bitte gib dabei keine sensiblen oder unnötigen personenbezogenen Daten ein. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer benutzerfreundlichen Orientierung auf der Website).',
-          ],
-        },
-        {
-          h: 'Lokale Einstellungen',
-          p: [
-            'Im Browser speichern wir lokal (localStorage) deine Sprachwahl und das Farbschema (Tag, Nacht oder System). Diese Werte verlassen dein Gerät nicht und sind keine Cookies von Drittanbietern. Du kannst sie jederzeit über die Browser-Einstellungen löschen.',
           ],
         },
         {
@@ -105,9 +100,9 @@ export const legal: Record<"imprint" | "privacy", LegalPage> = {
           ],
         },
         {
-          h: 'Keine Analyse-Cookies',
+          h: 'Nutzungsmessung',
           p: [
-            'Wir setzen kein Tracking, kein Remarketing und keine Werbe-Cookies ein.',
+            'Die Website nutzt die in Lovable integrierte Besuchsmessung. Zusätzlich werden das Absenden des Finders und Klicks auf WhatsApp, Kalender und Telefon als Ereignisse erfasst. Die zusätzlichen Ereignisse enthalten nur Kontaktkanal, Seitenbereich und gegebenenfalls das empfohlene Angebot, nicht deinen Namen, Kontaktdaten oder den eingegebenen Zieltext. Ein Kontaktklick ist keine bestätigte Buchung. Es werden keine zusätzlichen Werbe- oder Remarketing-Dienste eingebunden.',
           ],
         },
         {

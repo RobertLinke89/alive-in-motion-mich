@@ -37,3 +37,6 @@ use the editor.
 - Header and footer live in `src/routes/__root.tsx` around the Outlet; pillar and module pages share `src/routes/$slug.tsx`, resolved by `src/content/resolve.ts`.
 - AI features call the Lovable AI Gateway only from `src/lib/*.server.ts` through a server function, and every model answer is checked against the site's own content before it is shown; this keeps the key off the browser and stops invented offers.
 - Motion uses anime.js (`src/components/motion.tsx`, loaded in an effect, started only after the page has hydrated) and three.js (`src/components/scene.tsx`, lazy behind `ClientOnly`), both mounted once in `__root.tsx`; new sections join by adding their selector to the reveal list, and both respect reduced-motion.
+
+- Contact enquiries use a validated server function, a private Lovable Cloud table and owner notifications; public callers never read submissions, so contact details remain private.
+- The XML sitemap derives static pages from the router and dynamic pages from public content; every route declares its sitemap decision to keep the inventory accurate.

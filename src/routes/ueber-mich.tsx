@@ -1,10 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { about } from "@/content/content";
-import { imageProps } from "@/content/images";
+import { img, imageProps } from "@/content/images";
 import { CtaBand, CtaRow, Kicker, PageHero } from "@/components/site";
 
 export const Route = createFileRoute("/ueber-mich")({
+  staticData: { sitemap: true },
   head: () => ({ meta: [
     { title: "Über Michél Meier — Vom Weltmeistertitel zum M³ System" },
     { name: "description", content: "30+ Jahre Bewegung, Breakdance-Weltmeister, Bandscheibenvorfall und der Weg zurück: wie aus Michéls Erfahrung das M³ System entstand." },
@@ -12,6 +13,8 @@ export const Route = createFileRoute("/ueber-mich")({
     { property: "og:description", content: "30+ Jahre Bewegung, Breakdance-Weltmeister, Bandscheibenvorfall und der Weg zurück: wie aus Michéls Erfahrung das M³ System entstand." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
+    { property: "og:image", content: img("/images/michel-portrait.jpg") },
+    { name: "twitter:image", content: img("/images/michel-portrait.jpg") },
   ] }),
   component: About,
 });
