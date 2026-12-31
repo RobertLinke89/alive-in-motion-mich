@@ -3,3 +3,6 @@ Alle Seitenfotos sind in frischer, full-spectrum Farbfassung ersetzt (Orange-Dom
 
 # Offen beim Nutzer
 - Englische Sprachversion aus dem Repo ist nicht übernommen.
+
+# Aktueller Auftrag
+- Übrige Seitenfotos in Retina-Auflösung erstellen und ausliefern; wartet auf Freigabe der geschätzten 16 Credits für die Neuberechnung.
