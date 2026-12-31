@@ -43,13 +43,13 @@ function Booking() {
     <>
       <PageHero kicker="DEIN EINSTIEG · MICHÉL MEIER" title={<>Erst Klarheit.<br /><em>Dann dein Weg.</em></>} lead="Starte mit einem kostenlosen Erstgespräch oder besprich eine intensive 1:1 Begleitung. Du musst noch kein Modul auswählen. Gemeinsam klärt ihr, welcher Einstieg und welcher Umfang zu dir passen.">
         <div className="cta-row">
-          <a className="button-primary" href={contact.wa("Hallo Michél, ich interessiere mich für ein kostenloses Erstgespräch.")} target="_blank" rel="noreferrer">Kostenloses Erstgespräch <ArrowUpRight size={19} /></a>
-          <a className="text-link" href={contact.cal} target="_blank" rel="noreferrer">30 Min. Slot buchen (Cal.com) <ArrowUpRight size={17} /></a>
+          <a className="button-primary" href={contact.cal} target="_blank" rel="noreferrer">Kostenloses Erstgespräch <ArrowUpRight size={19} /></a>
+          <a className="text-link" href={contact.cal} target="_blank" rel="noreferrer">15 Min. Slot buchen (Cal.com) <ArrowUpRight size={17} /></a>
         </div>
       </PageHero>
       <section className="section-wrap block-plain grid-2" aria-label="Deine Einstiegsmöglichkeiten">
-        <div className="tile tile-accent"><span className="tile-badge">01 · ERST ORIENTIEREN</span><h3>Kostenloses Erstgespräch</h3><p>Dein Ziel, die passende Säule und ein konkreter nächster Schritt. Unverbindlich und ohne Verkaufsdruck.</p><a className="button-primary" href={contact.cal} target="_blank" rel="noreferrer">30-Minuten-Slot wählen <ArrowUpRight size={19} /></a><p>Andere Module: Umfang und Preis nach persönlicher Abstimmung.</p></div>
-        <div className="tile"><span className="tile-badge">02 · INTENSIV BEGLEITEN</span><h3>30 Tage 1:1 mit Michél</h3><p>Täglicher Direktdraht, wöchentliche Strategy Calls und ein auf dich abgestimmter Fahrplan.</p><p><strong>150 € / Tag · mindestens 30 Tage (4.500 €)</strong></p><a className="text-link" href={contact.wa("Hallo Michél, ich möchte die 30-Tage 1:1 Begleitung für 150 € pro Tag (4.500 € insgesamt) besprechen.")} target="_blank" rel="noreferrer">1:1 Begleitung besprechen <ArrowUpRight size={17} /></a></div>
+        <div className="tile tile-accent"><span className="tile-badge">01 · ERST ORIENTIEREN</span><h3>Kostenloses Erstgespräch</h3><p>Dein Ziel, die passende Säule und ein konkreter nächster Schritt. Unverbindlich und ohne Verkaufsdruck.</p><a className="button-primary" href={contact.cal} target="_blank" rel="noreferrer">15-Minuten-Slot wählen <ArrowUpRight size={19} /></a><p>Andere Module: Umfang und Preis nach persönlicher Abstimmung.</p></div>
+        <div className="tile"><span className="tile-badge">02 · INTENSIV BEGLEITEN</span><h3>30 Tage 1:1 mit Michél</h3><p>Täglicher Direktdraht, wöchentliche Strategy Calls und ein auf dich abgestimmter Fahrplan.</p><p><strong>150 € / Tag · mindestens 30 Tage (4.500 €)</strong></p><a className="text-link" href={contact.cal} target="_blank" rel="noreferrer">1:1 Begleitung besprechen <ArrowUpRight size={17} /></a></div>
       </section>
       <section className="section-wrap block grid-2">
         <div className="tile tile-accent"><span className="tile-badge">DIE KONDITIONEN</span><p className="price">150 € <span>/ Tag</span></p><p><strong>Mindestabnahme: 30 Tage (4.500 €)</strong></p><p>Feste Limitierung auf maximal 3 Klienten parallel, um kompromisslose Betreuungsqualität und messbare Resultate zu garantieren.</p><ul className="detail-list">{included.map((i) => <li key={i.t}><strong>{i.t}</strong><span>{i.d}</span></li>)}</ul></div>

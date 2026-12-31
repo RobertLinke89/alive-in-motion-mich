@@ -1,6 +1,7 @@
+import { contact } from "@/content/content";
 import { getRouteApi, Link } from "@tanstack/react-router";
 import { ArrowUpRight, Check, Sparkles, SlidersHorizontal } from "lucide-react";
-import { configuredOffer, configuratorWhatsApp } from "@/content/configurator";
+import { configuredOffer } from "@/content/configurator";
 import { imageProps } from "@/content/images";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { MovementFinder } from "./movement-finder";
@@ -36,7 +37,7 @@ export function OfferConfigurator() {
           </div>
           <article className="configurator-preview" aria-live="polite" aria-atomic="true">
             <div className="configurator-photo"><img {...imageProps(selected.image, "(max-width: 700px) 88vw, 45vw")} alt="" loading="lazy" /><span>DEINE AUSWAHL · {pillar === "m1" ? "M¹" : "M²"}</span></div>
-            <div className="configurator-preview-copy"><h3>{selected.title}</h3><p>{selected.kicker}</p><p className="configurator-summary">{selected.outcome}</p><span className="configurator-price">Individuell nach Umfang</span><div className="configurator-links"><a className="button-primary" href={configuratorWhatsApp(selected.title)} onClick={() => window.__lovableEvents?.track?.("project.contact_clicked", { channel: "whatsapp", source: "configurator", offer: selected.slug })} target="_blank" rel="noreferrer">Auswahl mit Michél besprechen <ArrowUpRight size={18} /></a><Link className="text-link" to="/$slug" params={{ slug: selected.slug }}>Baustein im Detail <ArrowUpRight size={17} /></Link></div><p className="finder-note">Deine Auswahl wird in WhatsApp übernommen. Du kannst die Nachricht vor dem Senden bearbeiten.</p></div>
+            <div className="configurator-preview-copy"><h3>{selected.title}</h3><p>{selected.kicker}</p><p className="configurator-summary">{selected.outcome}</p><span className="configurator-price">Individuell nach Umfang</span><div className="configurator-links"><a className="button-primary" href={contact.cal} onClick={() => window.__lovableEvents?.track?.("project.contact_clicked", { channel: "calendar", source: "configurator", offer: selected.slug })} target="_blank" rel="noreferrer">Auswahl mit Michél besprechen <ArrowUpRight size={18} /></a><Link className="text-link" to="/$slug" params={{ slug: selected.slug }}>Baustein im Detail <ArrowUpRight size={17} /></Link></div><p className="finder-note">Buche ein 15-Minuten-Erstgespräch und besprich deine Auswahl mit Michél. Die Auswahl wird nicht an den Kalender übertragen.</p></div>
           </article>
         </div>
       </TabsContent>

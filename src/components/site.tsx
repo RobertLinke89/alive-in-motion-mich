@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
 import { ArrowUpRight, Menu, Minus, Plus, X } from "lucide-react";
-import { contact, modules, pillars, wa } from "@/content/content";
+import { contact, modules, pillars } from "@/content/content";
 import type { posts } from "@/content/posts";
 import { imageProps } from "@/content/images";
 
@@ -32,7 +32,7 @@ export function SiteHeader() {
       <header className="site-header">
         <Link className="wordmark" to="/" aria-label="M³ Startseite" onClick={close}><span className="wordmark-letter">M</span><sup>3</sup></Link>
         <nav className="desktop-nav" aria-label="Hauptnavigation">{!open && links}</nav>
-        <Link className="header-book" to="/buchen" onClick={close}>Erstgespräch <ArrowUpRight size={17} /></Link>
+        <a className="header-book" href={contact.cal} target="_blank" rel="noreferrer" onClick={close}>Erstgespräch <ArrowUpRight size={17} /></a>
         <button className="mobile-toggle" aria-label={open ? "Menü schließen" : "Menü öffnen"} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button>
       </header>
       {open && <nav className="mobile-nav" aria-label="Mobile Navigation">{links}</nav>}
@@ -56,7 +56,7 @@ export function SiteFooter() {
         </nav>
         <nav aria-label="Kontakt">
           <h2>Kontakt</h2>
-          <a href={wa.talk} target="_blank" rel="noreferrer">WhatsApp Erstgespräch</a>
+          <a href={contact.cal} target="_blank" rel="noreferrer">Erstgespräch buchen</a>
           <Link to="/kontakt">Kontakt</Link>
           <Link to="/buchen">Erstgespräch & Begleitung</Link>
           <Link to="/90-tage-challenge">90-Tage-Challenge · 99 €/Monat</Link>
@@ -96,11 +96,10 @@ export function PageHero({ kicker, title, lead, image, alt, children }: { kicker
   );
 }
 
-export function CtaRow({ waHref = wa.talk, waLabel = "Schreib mir" }: { waHref?: string; waLabel?: string }) {
+export function CtaRow({ label = "Erstgespräch buchen" }: { label?: string }) {
   return (
     <div className="cta-row">
-      <a className="button-primary" href={waHref} target="_blank" rel="noreferrer">{waLabel} <ArrowUpRight size={19} /></a>
-      <a className="text-link" href={contact.cal} target="_blank" rel="noreferrer">30 Min. Slot buchen (Cal.com) <ArrowUpRight size={17} /></a>
+      <a className="button-primary" href={contact.cal} target="_blank" rel="noreferrer">{label} <ArrowUpRight size={19} /></a>
       <Link className="text-link" to="/90-tage-challenge">90-Tage-Challenge <ArrowUpRight size={17} /></Link>
     </div>
   );
@@ -149,13 +148,13 @@ export function PostCard({ post }: { post: Post }) {
   );
 }
 
-export function CtaBand({ lead = "20 Minuten. Einordnung, Priorität, nächster Schritt." }: { lead?: string }) {
+export function CtaBand({ lead = "15 Minuten. Einordnung, Priorität, nächster Schritt." }: { lead?: string }) {
   return (
     <section className="final-cta">
       <div className="section-kicker">DEIN LEBEN WARTET NICHT.</div>
       <h2>BEREIT, DEINE <span>GESUNDHEIT</span><br />NEU ZU STRUKTURIEREN?</h2>
-      <a className="button-dark" href={wa.talk} target="_blank" rel="noreferrer">Kostenloses Erstgespräch <ArrowUpRight size={22} /></a>
-      <p>{lead} <a className="cta-inline" href={contact.cal} target="_blank" rel="noreferrer">30 Min. Slot buchen (Cal.com) →</a></p>
+      <a className="button-dark" href={contact.cal} target="_blank" rel="noreferrer">Kostenloses Erstgespräch <ArrowUpRight size={22} /></a>
+      <p>{lead} <a className="cta-inline" href={contact.cal} target="_blank" rel="noreferrer">15 Min. Slot buchen (Cal.com) →</a></p>
       <p>Lieber gemeinsam starten? <Link className="cta-inline" to="/90-tage-challenge">90-Tage-Challenge · 99 €/Monat →</Link></p>
       <span className="cta-decoration" aria-hidden="true">✳</span>
     </section>

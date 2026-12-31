@@ -63,7 +63,7 @@ export const legal: Record<"imprint" | "privacy", LegalPage> = {
         {
           h: 'Verantwortlicher',
           p: [
-            'Michél Meier, M³ Performance, Deutschland.\nTelefon: +49 176 99016640\nAnfragen zum Datenschutz über WhatsApp oder Telefon.',
+            'Michél Meier, M³ Performance, Deutschland.\nTelefon: +49 176 99016640\nAnfragen zum Datenschutz über Telefon oder das Anfrageformular.',
           ],
         },
         {
@@ -89,20 +89,20 @@ export const legal: Record<"imprint" | "privacy", LegalPage> = {
           h: 'KI-Bewegungsfinder',
           p: [
             'Wenn du den KI-Bewegungsfinder nutzt, wird der von dir eingegebene Text zu deinem Ziel oder deinem Anliegen an den Lovable AI Gateway übermittelt und dort von einem KI-Modell verarbeitet, um dir eine passende Säule oder ein passendes Modul vorzuschlagen. Die Verarbeitung erfolgt nur, wenn du den Finder absendest.',
-            'Wenn du anschließend „Mit Michél besprechen“ öffnest, werden dein abgesendetes Ziel und die Empfehlung in einen WhatsApp-Link übernommen. Damit gelangt der Text beim Öffnen zu WhatsApp. Du entscheidest dort selbst, ob du die Nachricht bearbeitest oder sendest.',
+            'Wenn du anschließend „Mit Michél besprechen“ öffnest, gelangst du zum Terminbuchungsangebot auf Cal.com. Dein abgesendetes Ziel und die Empfehlung werden nicht im Link übermittelt.',
             'Bitte gib dabei keine sensiblen oder unnötigen personenbezogenen Daten ein. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer benutzerfreundlichen Orientierung auf der Website).',
           ],
         },
         {
-          h: 'WhatsApp und Instagram',
+          h: 'Externe Kontaktlinks',
           p: [
-            'Links zu WhatsApp und Instagram führen zu Diensten der Meta Platforms Ireland Limited. Sobald du sie öffnest, gelten deren Datenschutzbestimmungen. Eine Übermittlung findet erst statt, wenn du den Link selbst anklickst.',
+            'Terminbuttons führen zu Cal.com; Instagram-Links führen zu Instagram. Beim Anklicken verlässt du diese Website. Für die Verarbeitung auf diesen externen Seiten gelten deren jeweilige Datenschutzhinweise. Die Terminlinks enthalten weder deinen Finder-Text noch deine Konfigurator-Auswahl.',
           ],
         },
         {
           h: 'Nutzungsmessung',
           p: [
-            'Die Website nutzt die in Lovable integrierte Besuchsmessung. Zusätzlich werden das Absenden des Finders und Klicks auf WhatsApp, Kalender und Telefon als Ereignisse erfasst. Die zusätzlichen Ereignisse enthalten nur Kontaktkanal, Seitenbereich und gegebenenfalls das empfohlene Angebot, nicht deinen Namen, Kontaktdaten oder den eingegebenen Zieltext. Ein Kontaktklick ist keine bestätigte Buchung. Es werden keine zusätzlichen Werbe- oder Remarketing-Dienste eingebunden.',
+            'Die Website nutzt die in Lovable integrierte Besuchsmessung. Zusätzlich werden das Absenden des Finders und Klicks auf Kalender und Telefon als Ereignisse erfasst. Die zusätzlichen Ereignisse enthalten nur Kontaktkanal, Seitenbereich und gegebenenfalls das empfohlene Angebot, nicht deinen Namen, Kontaktdaten oder den eingegebenen Zieltext. Ein Kontaktklick ist keine bestätigte Buchung. Es werden keine zusätzlichen Werbe- oder Remarketing-Dienste eingebunden.',
           ],
         },
         {

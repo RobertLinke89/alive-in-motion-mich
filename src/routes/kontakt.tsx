@@ -1,7 +1,7 @@
 import { shareImage } from "@/content/images";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
-import { contact, wa } from "@/content/content";
+import { contact } from "@/content/content";
 import { ContactForm } from "@/components/contact-form";
 import { CtaRow, Kicker, PageHero } from "@/components/site";
 
@@ -9,9 +9,9 @@ export const Route = createFileRoute("/kontakt")({
   staticData: { sitemap: true },
   head: () => ({ meta: [
     { title: "Kontakt — Erstgespräch mit Michél | M³" },
-    { name: "description", content: "20 Minuten Einordnung, Priorität und nächster Schritt. Unverbindlich per WhatsApp, Telefon oder Video." },
+    { name: "description", content: "15 Minuten Einordnung, Priorität und nächster Schritt. Unverbindlich per Telefon oder Video." },
     { property: "og:title", content: "Kontakt — Erstgespräch mit Michél | M³" },
-    { property: "og:description", content: "20 Minuten Einordnung, Priorität und nächster Schritt. Unverbindlich per WhatsApp, Telefon oder Video." },
+    { property: "og:description", content: "15 Minuten Einordnung, Priorität und nächster Schritt. Unverbindlich per Telefon oder Video." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
     { property: "og:image", content: shareImage("/images/moodboard/mood-pushup.jpg") },
@@ -21,7 +21,7 @@ export const Route = createFileRoute("/kontakt")({
 });
 
 const steps = [
-  { t: "Nachricht", d: "Du schreibst kurz, wo es gerade hakt. Direkt per WhatsApp oder über die kurze Anfrage." },
+  { t: "Nachricht", d: "Du schreibst kurz, wo es gerade hakt. Über die kurze Anfrage oder direkt im Erstgespräch." },
   { t: "Gespräch", d: "Wir prüfen ehrlich, ob M³ der richtige Hebel ist. Danach eine erste Einschätzung." },
   { t: "Nächster Schritt", d: "Die passende Säule oder das passende Modul. Du entscheidest. Kein Druck." },
 ];
@@ -29,19 +29,19 @@ const steps = [
 function Contact() {
   return (
     <>
-      <PageHero kicker="KONTAKT" title="Erstgespräch mit Michél." lead="20 Minuten. Einordnung, Priorität, nächster Schritt. Unverbindlich — per WhatsApp, Telefon oder Video." image="/images/moodboard/mood-pushup.jpg" alt="Michél Meier beim Training">
-        <CtaRow waLabel="WhatsApp öffnen" />
+      <PageHero kicker="KONTAKT" title="Erstgespräch mit Michél." lead="15 Minuten. Einordnung, Priorität, nächster Schritt. Unverbindlich — per Telefon oder Video." image="/images/moodboard/mood-pushup.jpg" alt="Michél Meier beim Training">
+        <CtaRow label="Erstgespräch buchen" />
       </PageHero>
       <section className="section-wrap block-plain grid-2">
         <div className="tile tile-accent"><span className="tile-badge">DIREKTKONTAKT</span><h3>Schnell &amp; Unverbindlich</h3><p>Wähle deinen bevorzugten Kanal – direkt und persönlich mit Michél:</p>
           <div className="channels">
-            <a href={wa.talk} target="_blank" rel="noreferrer">WhatsApp: Erstgespräch <ArrowUpRight size={17} /></a>
+            <a href={contact.cal} target="_blank" rel="noreferrer">15-Minuten-Erstgespräch buchen <ArrowUpRight size={17} /></a>
             <a href={`tel:+${contact.phone}`}>Telefon: +49 176 99016640 <ArrowUpRight size={17} /></a>
             <a href={contact.instagram} target="_blank" rel="noreferrer">Instagram: @michelmeiermoves <ArrowUpRight size={17} /></a>
           </div>
           <p><strong>→ Antwort meist innerhalb weniger Stunden</strong></p>
         </div>
-        <div className="tile"><span className="tile-badge">STANDORTBESTIMMUNG</span><h3>Bereit für deine Standortbestimmung?</h3><p>Sichere dir dein 30-Minuten-Orientierungsgespräch mit Michél — oder sieh dir die 1:1 Begleitung an.</p><Link className="text-link" to="/buchen">Booking <ArrowUpRight size={17} /></Link></div>
+        <div className="tile"><span className="tile-badge">STANDORTBESTIMMUNG</span><h3>Bereit für deine Standortbestimmung?</h3><p>Sichere dir dein 15-Minuten-Orientierungsgespräch mit Michél — oder sieh dir die 1:1 Begleitung an.</p><a className="text-link" href={contact.cal} target="_blank" rel="noreferrer">Erstgespräch buchen <ArrowUpRight size={17} /></a></div>
       </section>
       <ContactForm source="contact" />
       <section className="section-wrap block">

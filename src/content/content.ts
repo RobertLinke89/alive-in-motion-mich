@@ -5,23 +5,7 @@ export const contact = {
   instagram: 'https://www.instagram.com/michelmeiermoves/',
   facebook: 'https://www.facebook.com/michelmeiermoves',
   youtube: 'https://www.youtube.com/@MichelMeier',
-  cal: 'https://cal.com/michelmeier/30min',
-  wa: (text: string) =>
-    `https://wa.me/4917699016640?text=${encodeURIComponent(text)}`,
-  catalog: 'https://wa.me/c/4917699016640',
-}
-
-export const wa = {
-  talk: contact.wa('Hallo Michél, ich interessiere mich für ein kostenloses Erstgespräch.'),
-  start: contact.wa('Hallo Michél, ich möchte eine Standortbestimmung machen.'),
-  metabolism: contact.wa('Hallo Michél, ich interessiere mich für die M¹ Stoffwechselbegleitung.'),
-  nutrition: contact.wa('Hallo Michél, ich interessiere mich für das M¹ Ernährungscoaching.'),
-  painfree: contact.wa('Hallo Michél, ich interessiere mich für M² Schmerzfrei.'),
-  training: contact.wa('Hallo Michél, ich interessiere mich für das M² Performance Training.'),
-  duo: contact.wa('Hallo Michél, wir interessieren uns für das M² Coaching für Zwei.'),
-  gut: contact.wa('Hallo Michél, ich interessiere mich für die M¹ Darmbegleitung.'),
-  supply: contact.wa('Hallo Michél, ich interessiere mich für die Goldene Grundversorgung.'),
-  mental: contact.wa('Hallo Michél, ich möchte über die M³ Philosophie und meinen nächsten Schritt sprechen.'),
+  cal: 'https://cal.com/michel-meier/15-min-meeting',
 }
 
 export const pillars = [
@@ -236,7 +220,7 @@ export const modules = [
     text: 'Die Stoffwechselbegleitung ist der eigenständige Baustein für Energieverlauf, Mahlzeitenrhythmus und Stoffwechsel. Eine Stoffwechselkur wird persönlich eingeordnet und begleitet — kein Einheitsprogramm. Darmkur und Goldene Grundversorgung sind separate Bausteine und werden nicht automatisch mitgebucht.',
     tags: ['Stoffwechselkur', 'Energie', 'Individuelle Begleitung'],
     image: '/images/mod-body-reset.jpg',
-    wa: wa.metabolism,
+    bookingHref: contact.cal,
     forWhom: ['Deine Energie schwankt über den Tag', 'Heißhunger oder das Gefühl eines blockierten Stoffwechsels', 'Du möchtest deine bisherigen Ernährungsversuche einordnen'],
     includes: ['Persönliche Einordnung von Energieverlauf und Alltag', 'Individuell abgestimmte Stoffwechselkur, wenn sie zu dir passt', 'Begleitung bei Mahlzeitenrhythmus und alltagstauglicher Umsetzung', 'Klarer Übergang von der Kur in deinen Alltag'],
     steps: [
@@ -257,7 +241,7 @@ export const modules = [
     text: 'Kein Diät-Korsett und keine Verbotsliste. Wir bauen gemeinsam eine alltagstaugliche Struktur: wann und wie du isst, damit der Blutzucker ruhiger bleibt, der Heißhunger nachlässt und Beruf sowie Familie mitlaufen können. Ziel ist eine Logik, die du ohne Michél weiterführst — nicht ein Plan, der nach drei Wochen kippt.',
     tags: ['Individuelle Struktur', 'Beruf & Familie'],
     image: '/images/mod-nutrition.jpg',
-    wa: wa.nutrition,
+    bookingHref: contact.cal,
     forWhom: [
       'Beruf und Familie im Dauerlauf',
       'Diätmüde — ohne neue Verbote',
@@ -296,7 +280,7 @@ export const modules = [
     text: 'Die Darmbegleitung bündelt die Arbeit an Verdauung und Alltagsreizen. Dazu gehört die 16-Tage-Darmkur als zeitlich begrenzter Baustein, wenn sie nach persönlicher Einordnung zu dir passt. Muster erkennen, Reize reduzieren und Schritt für Schritt stabilisieren — getrennt von Stoffwechselkur und Goldener Grundversorgung.',
     tags: ['16-Tage-Darmkur', 'Mikrobiom', '1:1'],
     image: '/images/mod-gut.jpg',
-    wa: wa.gut,
+    bookingHref: contact.cal,
     forWhom: [
       'Unverträglichkeiten und gereizter Darm',
       'Magen-Darm-Themen, die den Alltag bestimmen',
@@ -336,7 +320,7 @@ export const modules = [
     text: 'Die Goldene Grundversorgung ist kein Kur-Programm und keine Darmkur. Sie ist die sparsame, tägliche Basis: ausgewählte Vitamine, Spurenelemente und Antioxidantien in gut verfügbarer Form — nur wenn sie einen klaren Hebel haben. Nahrung, Rhythmus und Schlaf bleiben die Grundlage. Die Dose ersetzt das nicht.',
     tags: ['Mikronährstoffe', 'Tägliche Basis'],
     image: '/images/mod-supply.jpg',
-    wa: wa.supply,
+    bookingHref: contact.cal,
     forWhom: [
       'Wenig Zeit, hohe Alltagsbelastung',
       'Vermutete Lücken in der Basisversorgung',
@@ -375,7 +359,7 @@ export const modules = [
     text: 'Rücken, Nacken oder Gelenke bremsen dich — und du weißt nicht, ob du schonen, dehnen oder einfach „durchziehen“ sollst. Bei Schmerzfrei suchen wir die Ursache in der Bewegungskette, stellen Mobilität und Technik wieder her und bauen belastbare Kraft auf. Nicht Symptom-Massage. Sondern: wieder sicher und schmerzfrei im Alltag und Training.',
     tags: ['Rücken', 'Nacken', 'Gelenke'],
     image: '/images/blog-technik.jpg',
-    wa: wa.painfree,
+    bookingHref: contact.cal,
     forWhom: [
       'Rücken-, Nacken- oder Gelenkbeschwerden',
       'Schmerz bremst Training oder Beruf',
@@ -414,7 +398,7 @@ export const modules = [
     text: 'Intelligentes 1:1 Personal Training für echte Kraft und Kontrolle. Wir starten mit einem ehrlichen Blick auf Bewegungsqualität und Kapazität — nicht mit dem Spiegel. Technik wird live korrigiert. Last und Tempo steigen erst, wenn die Wiederholung unter Ermüdung hält. Für dich, wenn du mehr Leistung willst, ohne den Körper zu verschleißen.',
     tags: ['Maximalkraft', 'Athletik', 'Technik'],
     image: '/images/mod-training-v2.jpg',
-    wa: wa.training,
+    bookingHref: contact.cal,
     forWhom: [
       'Mehr Kraft und Explosivität',
       'Plateau trotz Aufwand',
@@ -453,7 +437,7 @@ export const modules = [
     text: 'Personal Training zu zweit: ein Termin, zwei Körper, zwei Pläne. Ihr motiviert euch gegenseitig, ohne dass einer im Schema des anderen mitläuft. Ideal für Paare oder Freunde, die zusammen starten und trotzdem unterschiedliche Ausgangspunkte haben.',
     tags: ['Paare', 'Freunde', 'Teamgeist'],
     image: '/images/michel-work-nature.jpg',
-    wa: wa.duo,
+    bookingHref: contact.cal,
     forWhom: [
       'Paare oder Freunde',
       'Gemeinsam starten, individuell bleiben',
@@ -535,7 +519,7 @@ export const faqs = [
   },
   {
     q: 'Wie läuft das kostenlose Erstgespräch ab?',
-    a: 'In rund 20 Minuten per Telefon oder Video sprechen wir über deine aktuellen Hürden, deinen Alltag und deine Ziele. Wir prüfen ehrlich, ob M³ der richtige Hebel für dich ist. Danach erhältst du eine erste Einschätzung – völlig unverbindlich.',
+    a: 'In rund 15 Minuten per Telefon oder Video sprechen wir über deine aktuellen Hürden, deinen Alltag und deine Ziele. Wir prüfen ehrlich, ob M³ der richtige Hebel für dich ist. Danach erhältst du eine erste Einschätzung – völlig unverbindlich.',
     pillar: 'all',
   },
   {

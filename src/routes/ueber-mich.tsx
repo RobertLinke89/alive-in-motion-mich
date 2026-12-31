@@ -26,7 +26,7 @@ function About() {
     <>
       <PageHero kicker="MICHÉL MEIER" title={about.headline} lead={about.intro} image="/images/michel-portrait.jpg" alt="Michél Meier – Gründer & Personal Trainer">
         <p className="hero-quote">„{about.quote}“</p>
-        <CtaRow waLabel="Erstgespräch" />
+        <CtaRow label="Erstgespräch" />
       </PageHero>
       <section className="section-wrap block-plain split">
         <div><Kicker>PROFIL &amp; CODEX</Kicker><h2 className="block-title">30+ JAHRE BEWEGUNGSERFAHRUNG.</h2><p className="page-text">{about.bio}</p></div>

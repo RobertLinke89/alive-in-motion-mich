@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { contactSchema } from "@/lib/contact";
-import { finderWhatsApp } from "@/lib/finder";
+import { contact, modules } from "@/content/content";
 
 const valid = { name: "Test Person", email: "test@example.com", phone: "", message: "Ich möchte mehr bewegen.", interest: "orientation", source: "booking", privacy: true, trap: "" };
 describe("Kontaktanfragen", () => {
@@ -16,10 +16,9 @@ describe("Kontaktanfragen", () => {
     expect(contactSchema.parse(valid).phone).toBe("");
     expect(contactSchema.parse({ ...valid, interest: "coaching" }).interest).toBe("coaching");
   });
-  it("includes the submitted goal and recommended offer in WhatsApp", () => {
-    const url = new URL(finderWhatsApp("  Ich will stärker werden.  ", "M² Training & Coaching"));
-    expect(url.hostname).toBe("wa.me");
-    expect(url.searchParams.get("text")).toContain("Mein Ziel: Ich will stärker werden.");
-    expect(url.searchParams.get("text")).toContain("Empfehlung: M² Training & Coaching");
+  it("uses the owner's exact 15-minute calendar for contact and module bookings", () => {
+    expect(contact.cal).toBe("https://cal.com/michel-meier/15-min-meeting");
+    for (const module of modules) expect(module.bookingHref).toBe("https://cal.com/michel-meier/15-min-meeting");
+    expect(new URL(contact.cal).search).toBe("");
   });
 });

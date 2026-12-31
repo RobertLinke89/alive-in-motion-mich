@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Fragment } from "react";
 import { ArrowUpRight, MoveUpRight } from "lucide-react";
 import hero from "@/assets/michel-erfurt-originalface.webp.asset.json";
-import { contact, faqs, process, wa } from "@/content/content";
+import { contact, faqs, process } from "@/content/content";
 import { posts } from "@/content/posts";
 import { imageProps } from "@/content/images";
 import { Faq, Kicker, PostCard } from "@/components/site";
@@ -57,7 +57,7 @@ function Index() {
       <div className="hero-screen">
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero-media"><img className="hero-photo" src={hero.url} alt="Michél im schwarzen Poloshirt vor einer künstlerischen Erfurter Stadtsilhouette" width={3200} height={1800} fetchPriority="high" /><div className="hero-shade" /></div>
-        <div className="hero-content"><p className="eyebrow">LEISTUNG BEGINNT MIT GESUNDHEIT.</p><h1 id="hero-title">SPÜR, DASS<br />DU <em>LEBST.</em></h1><p className="hero-description">Härteres Training nützt nichts, wenn das Fundament brennt.<br />Stoffwechsel, Bewegung und Routinen — in der richtigen Reihenfolge.</p><a className="button-primary" href={wa.talk} target="_blank" rel="noreferrer">Dein erster Schritt <ArrowUpRight size={21} /></a><span className="hero-note">Kostenloses Erstgespräch. Echt. Unverbindlich.</span></div>
+        <div className="hero-content"><p className="eyebrow">LEISTUNG BEGINNT MIT GESUNDHEIT.</p><h1 id="hero-title">SPÜR, DASS<br />DU <em>LEBST.</em></h1><p className="hero-description">Härteres Training nützt nichts, wenn das Fundament brennt.<br />Stoffwechsel, Bewegung und Routinen — in der richtigen Reihenfolge.</p><a className="button-primary" href={contact.cal} target="_blank" rel="noreferrer">Dein erster Schritt <ArrowUpRight size={21} /></a><span className="hero-note">Kostenloses Erstgespräch. Echt. Unverbindlich.</span></div>
       </section>
       <div className="statement-strip">
         <div className="strip-track">
@@ -81,7 +81,7 @@ function Index() {
         <div className="grid-3">{posts.slice(0, 3).map((post) => <PostCard key={post.slug} post={post} />)}</div>
       </section>
       <section className="faq-section section-wrap block" id="faq"><div><Kicker>KLARHEIT VORAB</Kicker><h2>HÄUFIGE<br /><span className="muted-heading">FRAGEN.</span></h2></div><Faq items={faqs.filter((f) => f.pillar === "all")} /></section>
-      <section className="final-cta"><div className="section-kicker">DEIN LEBEN WARTET NICHT.</div><h2>WENIGER IRGENDWANN.<br />MEHR <span>JETZT.</span></h2><a className="button-dark" href={contact.cal} target="_blank" rel="noreferrer">Lass uns deinen Anfang finden <MoveUpRight size={22} /></a><p>Veränderung beginnt mit einer Entscheidung. 20 Minuten Orientierung – direkt mit Michél.</p><span className="cta-decoration" aria-hidden="true">✳</span></section>
+      <section className="final-cta"><div className="section-kicker">DEIN LEBEN WARTET NICHT.</div><h2>WENIGER IRGENDWANN.<br />MEHR <span>JETZT.</span></h2><a className="button-dark" href={contact.cal} target="_blank" rel="noreferrer">Lass uns deinen Anfang finden <MoveUpRight size={22} /></a><p>Veränderung beginnt mit einer Entscheidung. 15 Minuten Orientierung – direkt mit Michél.</p><span className="cta-decoration" aria-hidden="true">✳</span></section>
     </>
   );
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { configuredOffer, configuratorWhatsApp } from "@/content/configurator";
+import { configuredOffer } from "@/content/configurator";
 import { modules } from "@/content/content";
 import { checkAnswer } from "@/lib/finder";
 
@@ -19,10 +19,11 @@ describe("Angebotskonfigurator", () => {
     }
     expect(checkAnswer({ slug: "mental-performance", reason: "Einordnung.", firstStep: "Erstgespräch.", alternative: "none" })?.slug).toBe("mental-performance");
   });
-  it("passes the chosen building block to WhatsApp without an invented price", () => {
-    const text = new URL(configuratorWhatsApp("M¹ Darmbegleitung")).searchParams.get("text");
-    expect(text).toContain("M¹ Darmbegleitung");
-    expect(text).toContain("individuellen Umfang und Preis");
-    expect(text).toContain("kostenlosen Erstgespräch");
+  it("books every selected building block through the shared calendar", () => {
+    for (const area of ["m1", "m2"]) {
+      for (const option of configuredOffer(area).options) {
+        expect(configuredOffer(area, option.slug).selected.bookingHref).toBe("https://cal.com/michel-meier/15-min-meeting");
+      }
+    }
   });
 });

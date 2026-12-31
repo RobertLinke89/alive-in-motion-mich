@@ -1,6 +1,6 @@
 import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
-import { contact, audience, audits, compass, faqs, modules, pillars, startProof, wa } from "@/content/content";
+import { contact, audience, audits, compass, faqs, modules, pillars, startProof } from "@/content/content";
 import { posts } from "@/content/posts";
 import { byOfferOrder } from "@/content/configurator";
 import { shareImage, imageProps } from "@/content/images";
@@ -42,8 +42,6 @@ function SlugPage() {
   return <PageNotFound />;
 }
 
-const pillarWa: Record<Pillar["id"], string> = { m1: wa.start, m2: wa.start, m3: wa.mental };
-
 function PillarView({ pillar }: { pillar: Pillar }) {
   const offers = modules.filter((m) => m.pillar === pillar.id).sort(byOfferOrder);
   const audit = audits.find((a) => a.id === pillar.id);
@@ -56,7 +54,7 @@ function PillarView({ pillar }: { pillar: Pillar }) {
     <>
       <PageHero kicker={`${pillar.mark} · ${pillar.name} · ${pillar.label}`} title={pillar.title} lead={pillar.lead} image={pillar.image} alt={`${pillar.mark} ${pillar.name}`}>
         <p className="hero-quote">„{pillar.quote}“</p>
-        <CtaRow waHref={pillarWa[pillar.id]} />
+        <CtaRow />
       </PageHero>
       <section className="section-wrap block-plain split">
         <div><Kicker>{pillar.id === "m3" ? "BASIS & PHILOSOPHIE" : "EINORDNUNG"}</Kicker><h2 className="block-title">{pillar.id === "m3" ? "DIE HALTUNG HINTER DEM GANZEN SYSTEM." : "WANN DIESE SÄULE ZUERST KOMMT."}</h2><p className="page-text">{pillar.body}</p></div>
@@ -77,7 +75,7 @@ function PillarView({ pillar }: { pillar: Pillar }) {
       {offers.length > 0 ? <section className="section-wrap block" id="module">
         <Kicker>PASSENDE MODULE</Kicker><h2 className="block-title">DEINE MÖGLICHKEITEN IN {pillar.mark}.</h2>
         <div className="grid-4">{offers.map((m) => <OfferCard key={m.slug} module={m} />)}</div>
-      </section> : <section className="section-wrap block" id="module"><Kicker>KEINE PAKETE. EIN SYSTEM.</Kicker><h2 className="block-title">DEIN EINSTIEG IST PERSÖNLICH.</h2><p className="page-text">Mental Performance verbindet alle Bausteine. Im kostenlosen Erstgespräch ordnen wir dein Ziel ein — und klären, wo du mit M¹ oder M² sinnvoll ansetzt.</p><Link className="button-primary" to="/buchen">Kostenloses Erstgespräch <ArrowUpRight size={19} /></Link><Link className="text-link" to="/" hash="module">Deinen Baustein finden <ArrowUpRight size={18} /></Link></section>}
+      </section> : <section className="section-wrap block" id="module"><Kicker>KEINE PAKETE. EIN SYSTEM.</Kicker><h2 className="block-title">DEIN EINSTIEG IST PERSÖNLICH.</h2><p className="page-text">Mental Performance verbindet alle Bausteine. Im kostenlosen Erstgespräch ordnen wir dein Ziel ein — und klären, wo du mit M¹ oder M² sinnvoll ansetzt.</p><a className="button-primary" href={contact.cal} target="_blank" rel="noreferrer">Kostenloses Erstgespräch <ArrowUpRight size={19} /></a><Link className="text-link" to="/" hash="module">Deinen Baustein finden <ArrowUpRight size={18} /></Link></section>}
       <section className="section-wrap block">
         <Kicker>GRUNDLAGE</Kicker><h2 className="block-title">WAS WIR ZUGRUNDE LEGEN.</h2>
         <div className="grid-4">{pillar.science.map((s) => <div className="tile tile-photo" key={s.title}><img {...imageProps(s.image)} alt="" loading="lazy" /><h3>{s.title}</h3><p>{s.text}</p></div>)}</div>
@@ -127,7 +125,7 @@ function ModuleView({ module }: { module: Module }) {
       <PageHero kicker={`${module.badge} · ${module.priceLabel}`} title={module.title} lead={module.kicker} image={module.image} alt={module.title}>
         <p className="page-text">{module.text}</p>
         <div className="tag-row">{module.tags.map((t) => <span key={t}>{t}</span>)}</div>
-        <CtaRow waHref={module.wa} />
+        <CtaRow />
       </PageHero>
       <section className="section-wrap block-plain grid-2">
         <div className="tile tile-accent"><span className="tile-badge">DAS RESULTAT</span><h3>{module.outcome}</h3><p><strong>Investition: Individuell nach Umfang</strong></p><p>Umfang und Preis werden vor einer Zusammenarbeit persönlich abgestimmt.</p></div>

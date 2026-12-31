@@ -3,10 +3,10 @@ import { useMutation } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { ArrowUpRight, Sparkles } from "lucide-react";
-import { wa } from "@/content/content";
+import { contact } from "@/content/content";
 import { imageProps } from "@/content/images";
 import { findMovement } from "@/lib/finder.functions";
-import { findOption, finderWhatsApp, GOAL_MAX, GOAL_MIN } from "@/lib/finder";
+import { findOption, GOAL_MAX, GOAL_MIN } from "@/lib/finder";
 
 const ideas = [
   "Ich bin ständig müde, obwohl ich genug schlafe.",
@@ -17,7 +17,7 @@ const ideas = [
   "Wir wollen zu zweit starten.",
 ];
 
-const FALLBACK = "Der Finder ist gerade nicht erreichbar. Schreib Michél direkt — er ordnet dich persönlich ein.";
+const FALLBACK = "Der Finder ist gerade nicht erreichbar. Buche ein Erstgespräch — Michél ordnet dich persönlich ein.";
 
 export function MovementFinder() {
   const [goal, setGoal] = useState("");
@@ -71,7 +71,7 @@ export function MovementFinder() {
         </form>
         <div className="finder-result" aria-live="polite">
           {finder.isPending && <p className="finder-wait">Einen Moment — dein Ziel wird eingeordnet.</p>}
-          {!finder.isPending && error && <div className="finder-error" role="alert"><p>{error}</p><a className="text-link" href={wa.talk} target="_blank" rel="noreferrer">Michél schreiben <ArrowUpRight size={17} /></a></div>}
+          {!finder.isPending && error && <div className="finder-error" role="alert"><p>{error}</p><a className="text-link" href={contact.cal} target="_blank" rel="noreferrer">Erstgespräch buchen <ArrowUpRight size={17} /></a></div>}
           {!finder.isPending && answer && pick && (
             <article className="finder-card" ref={card}>
               <div className="finder-media"><img {...imageProps(pick.image)} alt="" loading="lazy" /><span>{pick.slug === "mental-performance" ? "Philosophie" : pick.kind === "module" ? "Individuell" : "Säule"}</span></div>
@@ -81,10 +81,10 @@ export function MovementFinder() {
                 <p className="finder-kicker">{pick.kicker}</p>
                 <p>{answer.reason}</p>
                 <p className="finder-step"><strong>Dein erster Schritt</strong>{answer.firstStep}</p>
-                <p className="finder-note">Beim Öffnen von WhatsApp werden dein abgesendetes Ziel und diese Empfehlung in die Nachricht übernommen. Du kannst sie vor dem Senden bearbeiten.</p>
+                <p className="finder-note">Buche ein 15-Minuten-Erstgespräch und besprich dein Ziel und diese Empfehlung mit Michél. Deine Eingabe wird nicht an den Kalender übertragen.</p>
                 <div className="finder-links">
                   <Link className="button-primary" to="/$slug" params={{ slug: pick.slug }}>{pick.slug === "mental-performance" ? "Philosophie entdecken" : pick.kind === "pillar" ? "Säule öffnen" : "Angebot ansehen"} <ArrowUpRight size={19} /></Link>
-                  <a className="text-link" href={finderWhatsApp(finder.variables ?? "", pick.title)} onClick={() => window.__lovableEvents?.track?.("project.contact_clicked", { channel: "whatsapp", source: "finder", offer: pick.slug })} target="_blank" rel="noreferrer">Mit Michél besprechen <ArrowUpRight size={17} /></a>
+                  <a className="text-link" href={contact.cal} onClick={() => window.__lovableEvents?.track?.("project.contact_clicked", { channel: "calendar", source: "finder", offer: pick.slug })} target="_blank" rel="noreferrer">Mit Michél besprechen <ArrowUpRight size={17} /></a>
                 </div>
                 {second && <p className="finder-second">Auch passend: <Link to="/$slug" params={{ slug: second.slug }}>{second.title}</Link></p>}
               </div>

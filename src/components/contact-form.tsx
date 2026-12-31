@@ -5,7 +5,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { submitContact } from "@/lib/contact.functions";
 import { contactSchema, type ContactInput } from "@/lib/contact";
-import { wa } from "@/content/content";
+import { contact } from "@/content/content";
 import { Kicker } from "./site";
 
 export function ContactForm({ source }: { source: "booking" | "contact" }) {
@@ -27,9 +27,9 @@ export function ContactForm({ source }: { source: "booking" | "contact" }) {
   }
   const success = mutation.data?.ok;
   return <section className="section-wrap block inquiry-section" id="anfrage" aria-labelledby="inquiry-title">
-    <div><Kicker>DIREKT & UNVERBINDLICH</Kicker><h2 className="block-title" id="inquiry-title">DEIN ANLIEGEN.<br /><span className="muted-heading">DEIN NÄCHSTER SCHRITT.</span></h2><p className="page-text">Kein WhatsApp zur Hand? Schreib Michél hier. Umfang und Preis einer Begleitung werden vor einer Zusammenarbeit persönlich abgestimmt. Diese Anfrage ist keine kostenpflichtige Buchung.</p></div>
+    <div><Kicker>DIREKT & UNVERBINDLICH</Kicker><h2 className="block-title" id="inquiry-title">DEIN ANLIEGEN.<br /><span className="muted-heading">DEIN NÄCHSTER SCHRITT.</span></h2><p className="page-text">Lieber schriftlich anfragen? Schreib Michél hier. Umfang und Preis einer Begleitung werden vor einer Zusammenarbeit persönlich abgestimmt. Diese Anfrage ist keine kostenpflichtige Buchung.</p></div>
     <div className="inquiry-panel">
-      {success ? <div role="status"><h3>Deine Anfrage ist gespeichert.</h3><p>Danke für dein Vertrauen. Michél kann dich über die angegebenen Kontaktdaten erreichen.</p><a className="text-link" href={wa.talk} target="_blank" rel="noreferrer">Alternativ WhatsApp öffnen <ArrowUpRight size={17} /></a></div> :
+      {success ? <div role="status"><h3>Deine Anfrage ist gespeichert.</h3><p>Danke für dein Vertrauen. Michél kann dich über die angegebenen Kontaktdaten erreichen.</p><a className="text-link" href={contact.cal} target="_blank" rel="noreferrer">Alternativ Erstgespräch buchen <ArrowUpRight size={17} /></a></div> :
       <form onSubmit={submit}>
         <fieldset><legend>Wobei darf Michél dich begleiten?</legend><label className="inquiry-choice"><input type="radio" name="interest" value="orientation" defaultChecked /> Kostenloses Erstgespräch</label><label className="inquiry-choice"><input type="radio" name="interest" value="coaching" /> 1:1 Begleitung besprechen</label></fieldset>
         <div className="inquiry-fields"><label htmlFor={`${source}-name`}>Dein Name<input id={`${source}-name`} name="name" autoComplete="name" required minLength={2} maxLength={100} /></label><label htmlFor={`${source}-email`}>E-Mail<input id={`${source}-email`} name="email" type="email" autoComplete="email" required maxLength={254} /></label></div>
@@ -38,7 +38,7 @@ export function ContactForm({ source }: { source: "booking" | "contact" }) {
         <div className="inquiry-trap" aria-hidden="true"><label htmlFor={`${source}-website`}>Website<input id={`${source}-website`} name="website" tabIndex={-1} autoComplete="off" /></label></div>
         <label className="inquiry-choice"><input type="checkbox" name="privacy" required /> <span>Ich habe den <Link to="/datenschutz">Datenschutzhinweis</Link> gelesen. Meine Angaben werden zur Bearbeitung meiner Anfrage verwendet.</span></label>
         <p className="finder-note">Bitte keine Diagnosen, Befunde oder anderen sensiblen Angaben senden.</p>
-        {(validation || mutation.isError || mutation.data?.ok === false) && <p role="alert">{validation || "Deine Anfrage konnte nicht gespeichert werden. Bitte versuche es erneut oder nutze WhatsApp."}</p>}
+        {(validation || mutation.isError || mutation.data?.ok === false) && <p role="alert">{validation || "Deine Anfrage konnte nicht gespeichert werden. Bitte versuche es erneut oder buche ein Erstgespräch."}</p>}
         <button className="button-primary" type="submit" disabled={mutation.isPending}>{mutation.isPending ? "Anfrage wird gespeichert …" : "Unverbindlich anfragen"} <ArrowUpRight size={19} /></button>
       </form>}
     </div>

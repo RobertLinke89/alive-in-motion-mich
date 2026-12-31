@@ -33,11 +33,11 @@ export function challengeBlueprint(goal: ChallengeGoal, frequency: ChallengeFreq
     food: focus.food,
     sessions,
     training: `${frequency}× 45 Min. ${training} ${location.setup} — ${sessions} geplante Einheiten über 90 Tage.`,
-    href: contact.wa(`Hallo Michél, mein persönlicher 90-Tage-Blueprint steht (${challenge.price} €/Monat · ${challenge.period}): Ziel: ${focus.title} | Frequenz: ${frequency}×/Woche (${sessions} Einheiten) | Ort: ${location.title}. Ich möchte starten!`),
+    href: contact.cal,
   };
 }
 
-export const challengeRegistration = contact.wa(`Hallo Michél, ich möchte bei der 90-Tage-Challenge (${challenge.period} · ${challenge.price} €/Monat über ${challenge.months} Monate) dabei sein.`);
+export const challengeRegistration = contact.cal;
 
 export const challengeIncluded = [
   { title: "Kalorienrechner", text: "Dein realistischer Startwert passend zu Ziel und Alltag — über die 90 Tage anhand echter Trends feinjustiert." },
