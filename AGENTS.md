@@ -35,3 +35,4 @@ use the editor.
 - Site photos are CDN asset pointers in `src/assets/site/`, looked up by file name through `src/content/images.ts`; content files keep the repo's `/images/...` paths.
 - Header and footer live in `src/routes/__root.tsx` around the Outlet; pillar and module pages share `src/routes/$slug.tsx`, resolved by `src/content/resolve.ts`.
 - AI features call the Lovable AI Gateway only from `src/lib/*.server.ts` through a server function, and every model answer is checked against the site's own content before it is shown; this keeps the key off the browser and stops invented offers.
+- Motion uses anime.js (`src/components/motion.tsx`, loaded in an effect, started only after the page has hydrated) and three.js (`src/components/scene.tsx`, lazy behind `ClientOnly`), both mounted once in `__root.tsx`; new sections join by adding their selector to the reveal list, and both respect reduced-motion.

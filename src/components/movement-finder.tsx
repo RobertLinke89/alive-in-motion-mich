@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
@@ -33,6 +33,21 @@ export function MovementFinder() {
   const second = findOption(answer?.alternative);
   const error = finder.isError ? FALLBACK : result && !result.ok ? result.error : null;
 
+  // The recommendation slides in piece by piece when it arrives.
+  const card = useRef<HTMLElement>(null);
+  const shownSlug = answer?.slug;
+  useEffect(() => {
+    const el = card.current;
+    if (!el || !shownSlug || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let cancelled = false;
+    void import("animejs").then(({ animate, stagger }) => {
+      if (cancelled) return;
+      animate(el, { opacity: [0, 1], translateY: [30, 0], duration: 700, ease: "out(4)" });
+      animate(el.querySelectorAll(".finder-body > *"), { opacity: [0, 1], translateX: [24, 0], duration: 650, delay: stagger(70, { start: 150 }), ease: "out(3)" });
+    });
+    return () => { cancelled = true; };
+  }, [shownSlug, answer?.reason]);
+
   function submit(event: FormEvent) {
     event.preventDefault();
     if (tooShort || finder.isPending) return;
@@ -63,7 +78,7 @@ export function MovementFinder() {
           {finder.isPending && <p className="finder-wait">Einen Moment — dein Ziel wird eingeordnet.</p>}
           {!finder.isPending && error && <div className="finder-error" role="alert"><p>{error}</p><a className="text-link" href={wa.talk} target="_blank" rel="noreferrer">Michél schreiben <ArrowUpRight size={17} /></a></div>}
           {!finder.isPending && answer && pick && (
-            <article className="finder-card">
+            <article className="finder-card" ref={card}>
               <div className="finder-media"><img src={img(pick.image)} alt="" loading="lazy" /><span>{pick.priceLabel ?? "Säule"}</span></div>
               <div className="finder-body">
                 <p className="offer-badge">DEINE EMPFEHLUNG · {pick.mark}</p>
