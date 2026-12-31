@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { Fragment } from "react";
 import { ArrowUpRight, MoveUpRight } from "lucide-react";
 import hero from "@/assets/michel-erfurt-originalface.webp.asset.json";
 import { contact, faqs, process, wa } from "@/content/content";
@@ -34,6 +35,22 @@ const cards = [
   { slug: "mental-performance", number: "03", mark: "M³", title: "REPEAT", label: "KLARER KOPF. VOLLES LEBEN.", subtitle: "Basis & Philosophie des M³ Systems", image: "/images/moodboard/mood-books-day@2x.jpg" },
 ];
 
+const stripLines = ["WENIGER AUTOPILOT.", "MEHR GÄNSEHAUT.", "MEHR DU.", "FOOD. MOVE. REPEAT."];
+
+/** One full pass of the slogan band; the band shows two of them so the slide never runs empty. */
+function StripGroup({ hidden = false }: { hidden?: boolean }) {
+  return (
+    <div className="strip-group" aria-hidden={hidden || undefined}>
+      {stripLines.map((line, i) => (
+        <Fragment key={line}>
+          {i > 0 && <span className="strip-motion" aria-hidden="true" />}
+          <span>{line}</span>
+        </Fragment>
+      ))}
+    </div>
+  );
+}
+
 function Index() {
   return (
     <>
@@ -42,7 +59,12 @@ function Index() {
         <div className="hero-media"><img className="hero-photo" src={hero.url} alt="Michél im schwarzen Poloshirt vor einer künstlerischen Erfurter Stadtsilhouette" width={3200} height={1800} fetchPriority="high" /><div className="hero-shade" /></div>
         <div className="hero-content"><p className="eyebrow">LEISTUNG BEGINNT MIT GESUNDHEIT.</p><h1 id="hero-title">SPÜR, DASS<br />DU <em>LEBST.</em></h1><p className="hero-description">Härteres Training nützt nichts, wenn das Fundament brennt.<br />Stoffwechsel, Bewegung und Routinen — in der richtigen Reihenfolge.</p><a className="button-primary" href={wa.talk} target="_blank" rel="noreferrer">Dein erster Schritt <ArrowUpRight size={21} /></a><span className="hero-note">Kostenloses Erstgespräch. Echt. Unverbindlich.</span></div>
       </section>
-      <div className="statement-strip"><span>WENIGER AUTOPILOT.</span><span className="strip-motion" aria-hidden="true" /><span>MEHR GÄNSEHAUT.</span><span className="strip-motion" aria-hidden="true" /><span>MEHR DU.</span><span className="strip-motion" aria-hidden="true" /><span>FOOD. MOVE. REPEAT.</span></div>
+      <div className="statement-strip">
+        <div className="strip-track">
+          <StripGroup />
+          <StripGroup hidden />
+        </div>
+      </div>
       </div>
       <ChallengeTeaser />
       <section className="philosophy section-wrap" id="philosophie"><Kicker>M³ SYSTEM</Kicker><div className="philosophy-grid"><h2>GESUNDHEIT IST<br />KEIN <span className="outline-type">ISOLIERTER</span><br /><span className="outline-type">MUSKEL.</span></h2><div className="philosophy-copy"><span className="small-star">✳</span><p>Zwei Bereiche. Eine gemeinsame Basis.<br />Kein Angebotskatalog.</p><p className="body-copy">M¹ Metabolismus und M² Movement greifen ineinander. M³ Mental Performance ist die Philosophie, die alles verbindet — du musst deinen Baustein nicht vorher kennen.</p><Link className="text-link" to="/" hash="saeulen">Entdecke das M³ Prinzip <ArrowUpRight size={18} /></Link></div></div></section>
