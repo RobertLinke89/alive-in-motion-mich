@@ -40,3 +40,4 @@ use the editor.
 
 - Contact enquiries use a validated server function, a private Lovable Cloud table and owner notifications; public callers never read submissions, so contact details remain private.
 - The XML sitemap derives static pages from the router and dynamic pages from public content; every route declares its sitemap decision to keep the inventory accurate.
+- App emails use Lovable managed sending through the scaffolded server-only helper; /lovable/ routes authenticate themselves and bypass app redirects and CSRF, with no local email queue or sending endpoint.
