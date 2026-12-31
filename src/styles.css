@@ -134,7 +134,7 @@ h1,h2,h3 { font-family: var(--font-display); font-weight: 700; }
 .mobile-toggle { display: none; }
 .hero { height: 710px; min-height: 610px; position: relative; isolation: isolate; overflow: clip; }
 .hero-photo { position: absolute; width: 100%; height: 100%; object-fit: cover; object-position: center; z-index: -3; filter: saturate(1.4) contrast(1.06); scale: 1.08; transform-origin: 50% 0; }
-.hero-media { position: absolute; inset: 0; z-index: -2; }
+.hero-media { position: absolute; inset: 0; z-index: -2; overflow: hidden; }
 .hero-shade { position: absolute; left: 0; right: 0; bottom: 0; height: 190px; background: linear-gradient(0deg, var(--background) 0%, color-mix(in oklch, var(--background) 62%, transparent) 42%, transparent 100%); z-index: -1; pointer-events: none; }
 .hero-topline { position: absolute; top: 30px; left: 5%; right: 5%; display: flex; justify-content: flex-end; font-size: 9px; letter-spacing: 1.7px; font-weight: 500; }
 .hero-topline i { display: inline-block; background: var(--primary); border-radius: 50%; height: 6px; width: 6px; margin-right: 9px; }
