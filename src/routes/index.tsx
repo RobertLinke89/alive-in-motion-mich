@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight, MoveUpRight } from "lucide-react";
-import hero from "@/assets/michel-erfurt.jpg.asset.json";
+import hero from "@/assets/michel-erfurt-originalface.webp.asset.json";
 import { contact, faqs, modules, pillars, process, wa } from "@/content/content";
 import { posts } from "@/content/posts";
 import { byTier } from "@/content/tierSort";
@@ -34,7 +34,7 @@ function Index() {
   return (
     <>
       <section className="hero" aria-labelledby="hero-title">
-        <div className="hero-media"><img className="hero-photo" src={hero.url} alt="Michél mit verschränkten Armen vor einer künstlerischen Erfurter Stadtsilhouette" width={3200} height={1786} fetchPriority="high" /><div className="hero-shade" /></div>
+        <div className="hero-media"><img className="hero-photo" src={hero.url} alt="Michél im schwarzen Poloshirt vor einer künstlerischen Erfurter Stadtsilhouette" width={3200} height={1800} fetchPriority="high" /><div className="hero-shade" /></div>
         <div className="hero-content"><p className="eyebrow">LEISTUNG BEGINNT MIT GESUNDHEIT.</p><h1 id="hero-title">SPÜR, DASS<br />DU <em>LEBST.</em></h1><p className="hero-description">Härteres Training nützt nichts, wenn das Fundament brennt.<br />Stoffwechsel, Bewegung und Routinen — in der richtigen Reihenfolge.</p><a className="button-primary" href={wa.talk} target="_blank" rel="noreferrer">Dein erster Schritt <ArrowUpRight size={21} /></a><span className="hero-note">Kostenloses Erstgespräch. Echt. Unverbindlich.</span><Link className="hero-challenge-link" to="/90-tage-challenge">90-Tage-Challenge · 99 €/Monat <ArrowUpRight size={17} /></Link></div>
       </section>
       <div className="statement-strip"><span>WENIGER AUTOPILOT.</span><span className="strip-star">✳</span><span>MEHR GÄNSEHAUT.</span><span className="strip-star">✳</span><span>MEHR DU.</span><span className="strip-star">✳</span><span>FOOD. MOVE. REPEAT.</span></div>
