@@ -31,7 +31,7 @@ export const Route = createFileRoute("/")({
 
 const cards = [
   { slug: "metabolism", number: "01", mark: "M¹", title: "FOOD", label: "ENERGIE BEGINNT IN DIR.", subtitle: "Metabolismus & Zellenergie", image: "/images/moodboard/mood-kitchen-day@2x.jpg" },
-  { slug: "movement", number: "02", mark: "M²", title: "MOVE", label: "DEIN KÖRPER WILL LEBEN.", subtitle: "Biomechanik & Schmerzfreiheit", image: "/images/michel-work-training.jpg" },
+  { slug: "movement", number: "02", mark: "M²", title: "MOVE", label: "DEIN KÖRPER WILL LEBEN.", subtitle: "Biomechanik & Schmerzfreiheit", image: "/images/michel-mobilitaet.jpg" },
   { slug: "mental-performance", number: "03", mark: "M³", title: "REPEAT", label: "KLARER KOPF. VOLLES LEBEN.", subtitle: "Basis & Philosophie des M³ Systems", image: "/images/moodboard/mood-books-day@2x.jpg" },
 ];
 
@@ -75,7 +75,7 @@ function Index() {
         <h2 className="block-title">SO ARBEITEN WIR ZUSAMMEN.</h2>
         <ol className="steps steps-5">{process.map((step) => <li key={step.n}><span>{step.n}</span><h3>{step.title}</h3><p>{step.text}</p></li>)}</ol>
       </section>
-      <section className="coach-section" id="michel"><div className="coach-image"><img {...imageProps("/images/michel-trainer.jpg")} alt="Michél Meier, dein Performance Coach" loading="lazy" /><span className="image-caption">MICHÉL MEIER · DEIN COACH</span></div><div className="coach-copy"><Kicker>HINTER M³ STECKT MEHR ALS TRAINING.</Kicker><h2>ICH KENNE<br />DAS <em>FEUER.</em><br />UND DEN STILLSTAND.</h2><p>30+ Jahre Bewegung. Breakdance, Bühne, Weltmeisterschaft — und das Leben dazwischen. Alleinerziehender Vater. Ein Bandscheibenvorfall, der ihn fast gestoppt hätte.</p><p className="body-copy">Michél kennt den Moment, in dem der Körper nicht mitzieht, obwohl der Kopf will. Und er weiß, wann jemand Verständnis braucht — und wann einen klaren Impuls. Ohne Dogma. Ohne Show. Mit dem Ziel, dass du irgendwann ohne ihn weiterkommst.</p><Link to="/ueber-mich" className="text-link">Mehr über Michél <ArrowUpRight size={19} /></Link><span className="coach-signature">Michél.</span></div></section>
+      <section className="coach-section" id="michel"><div className="coach-image"><img {...imageProps("/images/michel-lachen.jpg")} alt="Michél Meier, dein Performance Coach" loading="lazy" /><span className="image-caption">MICHÉL MEIER · DEIN COACH</span></div><div className="coach-copy"><Kicker>HINTER M³ STECKT MEHR ALS TRAINING.</Kicker><h2>ICH KENNE<br />DAS <em>FEUER.</em><br />UND DEN STILLSTAND.</h2><p>30+ Jahre Bewegung. Breakdance, Bühne, Weltmeisterschaft — und das Leben dazwischen. Alleinerziehender Vater. Ein Bandscheibenvorfall, der ihn fast gestoppt hätte.</p><p className="body-copy">Michél kennt den Moment, in dem der Körper nicht mitzieht, obwohl der Kopf will. Und er weiß, wann jemand Verständnis braucht — und wann einen klaren Impuls. Ohne Dogma. Ohne Show. Mit dem Ziel, dass du irgendwann ohne ihn weiterkommst.</p><Link to="/ueber-mich" className="text-link">Mehr über Michél <ArrowUpRight size={19} /></Link><span className="coach-signature">Michél.</span></div></section>
       <section className="block-plain section-wrap">
         <div className="section-heading"><div><Kicker>JOURNAL</Kicker><h2>AUS DEM<br /><span className="muted-heading">SYSTEM.</span></h2></div><Link className="text-link" to="/blog">Alle Texte <ArrowUpRight size={17} /></Link></div>
         <div className="grid-3">{posts.slice(0, 3).map((post) => <PostCard key={post.slug} post={post} />)}</div>

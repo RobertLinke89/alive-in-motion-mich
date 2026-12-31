@@ -13,8 +13,8 @@ export const Route = createFileRoute("/ueber-mich")({
     { property: "og:description", content: "30+ Jahre Bewegung, Breakdance-Weltmeister, Bandscheibenvorfall und der Weg zurück: wie aus Michéls Erfahrung das M³ System entstand." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
-    { property: "og:image", content: shareImage("/images/michel-portrait.jpg") },
-    { name: "twitter:image", content: shareImage("/images/michel-portrait.jpg") },
+    { property: "og:image", content: shareImage("/images/michel-lachen.jpg") },
+    { name: "twitter:image", content: shareImage("/images/michel-lachen.jpg") },
   ] }),
   component: About,
 });
@@ -24,7 +24,7 @@ const highlights = ["Breakdance Weltmeister (IDO 2006 / 2007)", "C6/C7 Bandschei
 function About() {
   return (
     <>
-      <PageHero kicker="MICHÉL MEIER" title={about.headline} lead={about.intro} image="/images/michel-portrait.jpg" alt="Michél Meier – Gründer & Personal Trainer">
+      <PageHero kicker="MICHÉL MEIER" title={about.headline} lead={about.intro} image="/images/michel-lachen.jpg" alt="Michél Meier – Gründer & Personal Trainer">
         <p className="hero-quote">„{about.quote}“</p>
         <CtaRow label="Erstgespräch" />
       </PageHero>
@@ -41,7 +41,7 @@ function About() {
         <div className="grid-4">{about.values.map((v, i) => <div className="tile" key={v.title}><span className="tile-number">0{i + 1}</span><h3>{v.title}</h3><p>{v.text}</p></div>)}</div>
       </section>
       <section className="coach-section">
-        <div className="coach-image"><img {...imageProps("/images/michel-trainer.jpg")} alt="Michél Meier beim Training" loading="lazy" /><span className="image-caption">2006 / 2007 · IDO WORLD CHAMPION</span></div>
+        <div className="coach-image"><img {...imageProps("/images/michel-plank.jpg")} alt="Michél Meier beim Training" loading="lazy" /><span className="image-caption">2006 / 2007 · IDO WORLD CHAMPION</span></div>
         <div className="coach-copy"><Kicker>AUTHENTIZITÄT</Kicker><h2 className="experience-title">Hinter M³ steckt mehr als Training.</h2><p className="body-copy">Michél ist kein Trainer, der ein System von der Stange verkauft. Er kommt aus 30+ Jahren Bewegung &amp; Erfahrung: Breakdance, Bühne, Weltmeisterschaft — und aus dem Leben dazwischen. Alleinerziehender Vater. Ein Bandscheibenvorfall im Halswirbelbereich, der ihn fast gestoppt hätte. Jahre, in denen Disziplin allein nicht mehr gereicht hat.</p><p className="body-copy">Genau deshalb sitzt M³. Er kennt den Moment, in dem der Körper nicht mitzieht, obwohl der Kopf will. Und er kennt den anderen: wenn jemand Verständnis braucht — und wann einen klaren Impuls. Ohne Dogma. Ohne Show. Mit dem Ziel, dass du irgendwann ohne ihn weiterkommst.</p><p className="hero-quote">„{about.quote}“</p><p className="body-copy">IDO World Champion · Master Personal Trainer i. A. · 30+ Jahre Bewegung</p></div>
       </section>
       <div className="spacer" />

@@ -24,6 +24,13 @@ export function img(path: string): string {
 }
 
 // The browser selects enough pixels for the displayed width and its pixel density.
+const originalPhotoFocus: Record<string, string> = {
+  "michel-lachen.jpg": "48% 35%",
+  "michel-mobilitaet.jpg": "55% 50%",
+  "michel-plank.jpg": "50% 38%",
+  "michel-ruhe.jpg": "52% 45%",
+};
+
 export function imageProps(path: string, sizes = "(max-width: 600px) max(100vw, 760px), max(50vw, 1000px)") {
   const name = path.split("/").pop() ?? "";
   const list = variants.get(name);
@@ -31,6 +38,7 @@ export function imageProps(path: string, sizes = "(max-width: 600px) max(100vw, 
   return {
     src: img(path),
     ...(size ?? {}),
+    ...(originalPhotoFocus[name] ? { style: { objectPosition: originalPhotoFocus[name], filter: "none" } } : {}),
     ...(list ? { srcSet: list.map((item) => `${item.url} ${item.width}w`).join(", "), sizes } : {}),
   };
 }

@@ -6,7 +6,7 @@ export const challenge = {
   months: 3,
   period: "4. Januar – 31. März 2027",
   kickoff: "Sa, 2. Januar 2027 · 19 Uhr",
-  image: "/images/michel-work-training.jpg",
+  image: "/images/michel-mobilitaet.jpg",
 };
 
 export const challengeGoals = [

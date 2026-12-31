@@ -1,4 +1,5 @@
 # Aktueller Auftrag
+- In Prüfung: wiederholte Michél-Fotos durch vier echte Originalaufnahmen ersetzen; Erfurter Eröffnungsbild unverändert lassen.
 - Kontakt- und Buchungsbuttons auf https://cal.com/michel-meier/15-min-meeting umgestellt; WhatsApp-Ziele ersetzt, Gesprächsdauer und Hinweise angepasst. 17 Seiten und Handy geprüft, Startseitenbutton öffnet den Kalender; 21 Tests grün.
 - Erledigt und geprüft: gemeinsamer Konfigurator/KI-Finder statt Angebotskatalog auf der Startseite; vier M¹-Bausteine in fester Reihenfolge; Darmkur und Stoffwechselkur getrennt; M³ als Philosophie ohne Pakete. Auswahl bleibt beim Reiterwechsel und Neuladen erhalten. Echte KI-Einordnung, sieben Weiterleitungen, Desktop und Handy geprüft; 21 Tests grün.
 - Erledigt und geprüft: 90-Tage-Challenge unter /90-tage-challenge im aktuellen Design; prominente Startseiten-, Navigations-, Footer- und Angebotslinks; Plan-Konfigurator. Desktop und Handy geprüft, 16 Tests grün. Anmeldung über den Terminlink; keine Zahlungsabwicklung oder Kalender-Einladungs-E-Mails übernommen.

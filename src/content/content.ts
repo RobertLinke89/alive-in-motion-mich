@@ -82,7 +82,7 @@ export const pillars = [
     subline: 'Gelenkstabilität, funktionelle Mobilität und maximale Belastbarkeit im Alltag und Sport.',
     body: 'M² folgt auf das Fundament, weil Last ohne saubere Bewegung nur Ausweichmuster verstärkt. Wir trainieren Bewegungen, nicht isolierte Muskeln: Kontrolle, stabile Gelenke, klare Kraftübertragung. Intensität kommt, sobald die Technik trägt. Nicht vorher.',
     color: '#3dba8a',
-    image: '/images/michel-trainer.jpg',
+    image: '/images/michel-mobilitaet.jpg',
     science: [
       {
         title: 'Kontrolle vor Last',
@@ -106,7 +106,7 @@ export const pillars = [
       },
     ],
     experience: {
-      image: '/images/michel-trainer.jpg',
+      image: '/images/michel-plank.jpg',
       title: '30+ Jahre Bewegung — und ein Wirbel, der alles gestoppt hat.',
       text: 'Breakdance, Bühne, Battle of the Year, IDO-Weltmeister 2006/2007: Michél kennt hohe Belastung, Explosivität und Wiederholung unter Druck. Der Bandscheibenvorfall im Halswirbelbereich (C6/C7) hat gezeigt, wie schnell das System kippt, wenn Technik und Gewebe nicht mehr tragen. Zurück in die Belastbarkeit führte nicht Stillstand, sondern präzise Bahnen, Mobilität und dosierter Reiz. Deshalb ist „Technik vor Gewicht“ bei ihm keine Formel aus einem Lehrbuch. Es ist der Unterschied zwischen weitermachen und ausfallen.',
       quote: 'Ich weiß, wie sich ein Körper anfühlt, der nicht mehr gehorcht — und was ihn wieder tragfähig macht.',
@@ -181,7 +181,7 @@ export const pillars = [
       },
     ],
     experience: {
-      image: '/images/michel-portrait.jpg',
+      image: '/images/michel-ruhe.jpg',
       title: 'Disziplin hat im Sport gereicht. Im Leben nicht.',
       text: 'Alleinerziehender Vater. 13 Ausgaben Air4Day. Schul- und Jugendprojekte. Ein Halswirbel, der die alte Härte unmöglich machte. Michél kennt den Punkt, an dem Vorsätze den Alltag verlieren — nicht aus Schwäche, sondern weil zu viele Entscheidungen offen bleiben. M³ kommt aus diesem Bruch: weniger Heroismus, mehr Struktur. Verständnis, wo jemand hält. Ein klarer Impuls, wo jemand sich dreht. Ohne Dogma. Mit dem Ziel, dass du ohne ihn weiterkommst.',
       quote: 'Manchmal braucht es Verständnis. Manchmal einen Arschtritt. Oft beides.',
@@ -661,7 +661,7 @@ export const startProof = [
   {
     title: 'Status vor Eingriff. So arbeitet Michél.',
     text: 'Nach dem Bandscheibenvorfall im Halswirbelbereich hat mehr Disziplin den Körper nicht zurückgeholt. Der Weg zurück begann mit der Frage, was zuerst trägt. M² stellt genau diese Frage bei Schmerz und Last: nicht „welches Paket willst du“, sondern „wo hält das System nicht“. Erst dann folgen Technik und Belastung.',
-    image: '/images/michel-trainer.jpg',
+    image: '/images/michel-ruhe.jpg',
     pillar: 'm2',
   },
 ] as const
@@ -745,13 +745,13 @@ export const nav = [
 ]
 
 export const michelSlides = [
-  { src: '/images/michel-trainer.png', label: 'Trainer' },
+  { src: '/images/michel-lachen.jpg', label: 'Trainer' },
   { src: '/images/michel-politik.png', label: 'Politik' },
 ] as const
 
 export const problemSlides = [
   '/images/michel-work-nutrition.jpg',
   '/images/michel-work-nature.jpg',
-  '/images/michel-work-training.jpg',
-  '/images/michel-trainer.jpg',
+  '/images/michel-mobilitaet.jpg',
+  '/images/michel-plank.jpg',
 ] as const
