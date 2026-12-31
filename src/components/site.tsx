@@ -30,7 +30,7 @@ export function SiteHeader() {
   return (
     <>
       <header className="site-header">
-        <Link className="wordmark" to="/" aria-label="M³ Startseite" onClick={close}>M<sup>3</sup></Link>
+        <Link className="wordmark" to="/" aria-label="M³ Startseite" onClick={close}><span className="wordmark-letter">M</span><sup>3</sup></Link>
         <nav className="desktop-nav" aria-label="Hauptnavigation">{!open && links}</nav>
         <Link className="header-book" to="/buchen" onClick={close}>Erstgespräch <ArrowUpRight size={17} /></Link>
         <button className="mobile-toggle" aria-label={open ? "Menü schließen" : "Menü öffnen"} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button>
@@ -45,7 +45,7 @@ export function SiteFooter() {
     <footer className="site-footer">
       <div className="footer-grid">
         <div>
-          <Link className="wordmark" to="/" aria-label="M³ Startseite">M<sup>3</sup></Link>
+          <Link className="wordmark" to="/" aria-label="M³ Startseite"><span className="wordmark-letter">M</span><sup>3</sup></Link>
           <p className="footer-line">Leistung beginnt mit Gesundheit.</p>
           <p className="body-copy">M³ vereint Stoffwechsel (M¹), Biomechanik (M²) und Mindset (M³) zu einem alltagstauglichen System.</p>
         </div>

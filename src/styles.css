@@ -125,6 +125,7 @@ h1,h2,h3 { font-family: var(--font-display); font-weight: 700; }
 .site-shell { overflow: clip; }
 .site-header { height: 85px; display: flex; align-items: center; justify-content: space-between; padding: 0 5%; border-bottom: 1px solid var(--border); background: var(--background); position: relative; z-index: 30; }
 .wordmark { font-family: var(--font-body); font-size: 44px; font-weight: 1000; letter-spacing: -2px; line-height: 1; }
+.wordmark-letter { text-shadow: -1px 0 currentColor, 1px 0 currentColor; margin-right: 1px; }
 .wordmark sup { font-size: .5em; font-weight: 1000; color: var(--primary); vertical-align: top; line-height: 1; margin-left: 0; letter-spacing: 0; position: relative; top: .19em; }
 .desktop-nav { display: flex; gap: 38px; font-size: 12px; }
 .desktop-nav a { transition: color .2s; }
