@@ -34,3 +34,4 @@ use the editor.
 - Site copy (pillars, modules, journal posts, legal texts) lives as data in `src/content/`, imported from the M3-2026/Webseite repo; pages render from it so text changes stay in one place.
 - Site photos are CDN asset pointers in `src/assets/site/`, looked up by file name through `src/content/images.ts`; content files keep the repo's `/images/...` paths.
 - Header and footer live in `src/routes/__root.tsx` around the Outlet; pillar and module pages share `src/routes/$slug.tsx`, resolved by `src/content/resolve.ts`.
+- AI features call the Lovable AI Gateway only from `src/lib/*.server.ts` through a server function, and every model answer is checked against the site's own content before it is shown; this keeps the key off the browser and stops invented offers.

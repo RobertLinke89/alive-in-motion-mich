@@ -6,6 +6,7 @@ import { posts } from "@/content/posts";
 import { byTier } from "@/content/tierSort";
 import { img } from "@/content/images";
 import { Faq, Kicker, OfferCard, PostCard } from "@/components/site";
+import { MovementFinder } from "@/components/movement-finder";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
@@ -36,6 +37,7 @@ function Index() {
       <div className="statement-strip"><span>WENIGER AUTOPILOT.</span><span className="strip-star">✳</span><span>MEHR GÄNSEHAUT.</span><span className="strip-star">✳</span><span>MEHR DU.</span><span className="strip-star">✳</span><span>FOOD. MOVE. REPEAT.</span></div>
       <section className="philosophy section-wrap" id="philosophie"><Kicker>M³ SYSTEM</Kicker><div className="philosophy-grid"><h2>GESUNDHEIT IST<br />KEIN <span className="outline-type">ISOLIERTER</span><br /><span className="outline-type">MUSKEL.</span></h2><div className="philosophy-copy"><span className="small-star">✳</span><p>Drei Säulen. Feste Reihenfolge.<br />Kein Angebotskatalog.</p><p className="body-copy">Stoffwechsel, Bewegung und mentale Routinen bedingen einander. Der Einstieg ordnet dich in dieses System ein — du musst die Säule nicht vorher kennen.</p><Link className="text-link" to="/" hash="saeulen">Entdecke das M³ Prinzip <ArrowUpRight size={18} /></Link></div></div></section>
       <section className="pillars section-wrap" id="saeulen"><div className="section-heading"><div><Kicker>DREI SÄULEN. EIN SYSTEM.</Kicker><h2>SO ARBEITET<br /><span className="muted-heading">MICHÉL.</span></h2></div><p>Alles hängt zusammen.<br />Dein nächster Schritt beginnt dort,<br />wo dein Körper dich braucht.</p></div><div className="pillar-grid">{cards.map((p, index) => <Link className={`pillar-card pillar-${index}`} key={p.slug} to="/$slug" params={{ slug: p.slug }} aria-label={`${p.mark} ${p.title} entdecken`}><img src={img(p.image)} alt={p.subtitle} loading="lazy" /><div className="card-shade" /><div className="card-top"><span>{p.mark}</span><span>{p.number} / 03</span></div><div className="card-bottom"><p>{p.label}</p><h3>{p.title}<span className="card-arrow"><ArrowUpRight size={25} /></span></h3><span className="card-subtitle">{p.subtitle}</span><div className="card-explore">Säule öffnen <ArrowUpRight size={16} /></div></div></Link>)}</div><div className="pillars-foot"><span>KEINE SCHABLONE. KEIN QUICK FIX. DEIN SYSTEM.</span><span>Leistung durch Gesundheit. <span className="text-primary">Nicht umgekehrt.</span></span></div></section>
+      <MovementFinder />
       <section className="block section-wrap" id="module">
         <div className="section-heading"><div><Kicker>ANGEBOTE NACH SÄULE</Kicker><h2>DEINE MÖGLICHKEITEN<br /><span className="muted-heading">MIT M³.</span></h2></div><p>Ein Baukasten von kostenlos bis High Ticket.<br />Einstieg leicht, Vertiefung klar —<br />in M¹, M² und M³.</p></div>
         {pillars.map((pillar) => (
