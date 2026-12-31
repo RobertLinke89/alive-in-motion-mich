@@ -2,7 +2,7 @@ import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-route
 import { ArrowUpRight } from "lucide-react";
 import { contact, audience, audits, compass, faqs, modules, pillars, startProof, wa } from "@/content/content";
 import { posts } from "@/content/posts";
-import { byTier } from "@/content/tierSort";
+import { byOfferOrder } from "@/content/configurator";
 import { shareImage, imageProps } from "@/content/images";
 import { resolveSlug } from "@/content/resolve";
 import { CtaBand, CtaRow, Faq, Kicker, OfferCard, PageError, PageHero, PageNotFound, PostCard, type Module, type Pillar } from "@/components/site";
@@ -45,7 +45,7 @@ function SlugPage() {
 const pillarWa: Record<Pillar["id"], string> = { m1: wa.start, m2: wa.start, m3: wa.mental };
 
 function PillarView({ pillar }: { pillar: Pillar }) {
-  const offers = modules.filter((m) => m.pillar === pillar.id).sort(byTier);
+  const offers = modules.filter((m) => m.pillar === pillar.id).sort(byOfferOrder);
   const audit = audits.find((a) => a.id === pillar.id);
   const entry = compass.find((c) => c.id === pillar.id);
   const proofs = startProof.filter((p) => p.pillar === pillar.id);
@@ -59,7 +59,7 @@ function PillarView({ pillar }: { pillar: Pillar }) {
         <CtaRow waHref={pillarWa[pillar.id]} />
       </PageHero>
       <section className="section-wrap block-plain split">
-        <div><Kicker>EINORDNUNG</Kicker><h2 className="block-title">WANN DIESE SÄULE ZUERST KOMMT.</h2><p className="page-text">{pillar.body}</p></div>
+        <div><Kicker>{pillar.id === "m3" ? "BASIS & PHILOSOPHIE" : "EINORDNUNG"}</Kicker><h2 className="block-title">{pillar.id === "m3" ? "DIE HALTUNG HINTER DEM GANZEN SYSTEM." : "WANN DIESE SÄULE ZUERST KOMMT."}</h2><p className="page-text">{pillar.body}</p></div>
         <ul className="check-list">{pillar.signals.map((s) => <li key={s}><ArrowUpRight size={17} />{s}</li>)}</ul>
       </section>
       {"prompts" in pillar && (
@@ -68,16 +68,16 @@ function PillarView({ pillar }: { pillar: Pillar }) {
           <div className="grid-3">{pillar.prompts.map((p, i) => <div className="tile" key={p.q}><span className="tile-number">0{i + 1}</span><h3>{p.q}</h3><p>{p.hint}</p></div>)}</div>
         </section>
       )}
-      {audit && (
+      {audit && pillar.id !== "m3" && (
         <section className="section-wrap block grid-2" id="einstieg">
           <div className="tile tile-accent"><span className="tile-badge">{audit.badge}</span><h3>{audit.title}</h3><p>{audit.text}</p><p><strong>{audit.focus}</strong></p><ul className="check-list">{audit.points.map((p) => <li key={p}><ArrowUpRight size={17} />{p}</li>)}</ul></div>
           {entry && <div className="tile tile-media"><img {...imageProps(entry.image)} alt="" loading="lazy" /><div><span className="tile-badge">WANN DIESE SÄULE ZUERST KOMMT</span><h3>{entry.title}</h3><p>{entry.text}</p></div></div>}
         </section>
       )}
-      <section className="section-wrap block" id="module">
+      {offers.length > 0 ? <section className="section-wrap block" id="module">
         <Kicker>PASSENDE MODULE</Kicker><h2 className="block-title">DEINE MÖGLICHKEITEN IN {pillar.mark}.</h2>
         <div className="grid-4">{offers.map((m) => <OfferCard key={m.slug} module={m} />)}</div>
-      </section>
+      </section> : <section className="section-wrap block" id="module"><Kicker>KEINE PAKETE. EIN SYSTEM.</Kicker><h2 className="block-title">DEIN EINSTIEG IST PERSÖNLICH.</h2><p className="page-text">Mental Performance verbindet alle Bausteine. Im kostenlosen Erstgespräch ordnen wir dein Ziel ein — und klären, wo du mit M¹ oder M² sinnvoll ansetzt.</p><Link className="button-primary" to="/buchen">Kostenloses Erstgespräch <ArrowUpRight size={19} /></Link><Link className="text-link" to="/" hash="module">Deinen Baustein finden <ArrowUpRight size={18} /></Link></section>}
       <section className="section-wrap block">
         <Kicker>GRUNDLAGE</Kicker><h2 className="block-title">WAS WIR ZUGRUNDE LEGEN.</h2>
         <div className="grid-4">{pillar.science.map((s) => <div className="tile tile-photo" key={s.title}><img {...imageProps(s.image)} alt="" loading="lazy" /><h3>{s.title}</h3><p>{s.text}</p></div>)}</div>
@@ -121,7 +121,7 @@ function PillarView({ pillar }: { pillar: Pillar }) {
 
 function ModuleView({ module }: { module: Module }) {
   const pillar = pillars.find((p) => p.id === module.pillar);
-  const related = modules.filter((m) => m.pillar === module.pillar && m.slug !== module.slug).sort(byTier);
+  const related = modules.filter((m) => m.pillar === module.pillar && m.slug !== module.slug).sort(byOfferOrder);
   return (
     <>
       <PageHero kicker={`${module.badge} · ${module.priceLabel}`} title={module.title} lead={module.kicker} image={module.image} alt={module.title}>
@@ -130,7 +130,7 @@ function ModuleView({ module }: { module: Module }) {
         <CtaRow waHref={module.wa} />
       </PageHero>
       <section className="section-wrap block-plain grid-2">
-        <div className="tile tile-accent"><span className="tile-badge">DAS RESULTAT</span><h3>{module.outcome}</h3><p><strong>Investition: {module.priceLabel === "Kostenlos" ? "Kostenlos" : "Individuell nach Umfang"}</strong></p><p>Umfang und Preis werden vor einer Zusammenarbeit persönlich abgestimmt.</p></div>
+        <div className="tile tile-accent"><span className="tile-badge">DAS RESULTAT</span><h3>{module.outcome}</h3><p><strong>Investition: Individuell nach Umfang</strong></p><p>Umfang und Preis werden vor einer Zusammenarbeit persönlich abgestimmt.</p></div>
         <div className="tile"><span className="tile-badge">FÜR WEN</span><h3>Wenn das hier sitzt, sitzt das Modul.</h3><ul className="check-list">{module.forWhom.map((f) => <li key={f}><ArrowUpRight size={17} />{f}</li>)}</ul><p>→ Persönliche Begleitung durch Michél</p></div>
       </section>
       <section className="section-wrap block">

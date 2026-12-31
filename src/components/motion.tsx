@@ -6,6 +6,7 @@ const REVEAL = [
   ".section-kicker", ".section-heading h2", ".section-heading > p", ".philosophy h2", ".philosophy-copy",
   ".pillar-card", ".pillars-foot", ".finder-intro > h2", ".finder-intro > p", ".finder-panel",
   ".module-group-head", ".offer-card", ".block-title", ".experience-title", ".steps li",
+  ".configurator-tabs", ".configurator-philosophy",
   ".coach-image", ".coach-copy > *", ".faq-section h2", ".faq-item",
   ".final-cta h2", ".final-cta .button-dark", ".final-cta > p",
   ".tile", ".timeline li", ".page-text", ".article-image", ".article-body section", ".legal article", ".channels a",

@@ -1,16 +1,20 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight, MoveUpRight } from "lucide-react";
 import hero from "@/assets/michel-erfurt-originalface.webp.asset.json";
-import { contact, faqs, modules, pillars, process, wa } from "@/content/content";
+import { contact, faqs, process, wa } from "@/content/content";
 import { posts } from "@/content/posts";
-import { byTier } from "@/content/tierSort";
 import { imageProps } from "@/content/images";
-import { Faq, Kicker, OfferCard, PostCard } from "@/components/site";
-import { MovementFinder } from "@/components/movement-finder";
+import { Faq, Kicker, PostCard } from "@/components/site";
+import { OfferConfigurator } from "@/components/offer-configurator";
 import { ChallengeTeaser } from "@/components/challenge";
 
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
+  validateSearch: (search: Record<string, unknown>): { mode?: string; area?: string; offer?: string } => ({
+    ...(typeof search["mode"] === "string" ? { mode: search["mode"] } : {}),
+    ...(typeof search["area"] === "string" ? { area: search["area"] } : {}),
+    ...(typeof search["offer"] === "string" ? { offer: search["offer"] } : {}),
+  }),
   head: () => ({ meta: [
     { title: "M³ — Spür, dass du lebst. | Michél Meier" },
     { name: "description", content: "Food. Move. Repeat. Stoffwechsel, Bewegung und mentale Routinen als ein System. Performance Coaching mit Michél Meier." },
@@ -27,7 +31,7 @@ export const Route = createFileRoute("/")({
 const cards = [
   { slug: "metabolism", number: "01", mark: "M¹", title: "FOOD", label: "ENERGIE BEGINNT IN DIR.", subtitle: "Metabolismus & Zellenergie", image: "/images/moodboard/mood-kitchen-day@2x.jpg" },
   { slug: "movement", number: "02", mark: "M²", title: "MOVE", label: "DEIN KÖRPER WILL LEBEN.", subtitle: "Biomechanik & Schmerzfreiheit", image: "/images/michel-work-training.jpg" },
-  { slug: "mental-performance", number: "03", mark: "M³", title: "REPEAT", label: "KLARER KOPF. VOLLES LEBEN.", subtitle: "Mindset & neuronale Klarheit", image: "/images/moodboard/mood-books-day@2x.jpg" },
+  { slug: "mental-performance", number: "03", mark: "M³", title: "REPEAT", label: "KLARER KOPF. VOLLES LEBEN.", subtitle: "Basis & Philosophie des M³ Systems", image: "/images/moodboard/mood-books-day@2x.jpg" },
 ];
 
 function Index() {
@@ -39,18 +43,9 @@ function Index() {
       </section>
       <div className="statement-strip"><span>WENIGER AUTOPILOT.</span><span className="strip-star">✳</span><span>MEHR GÄNSEHAUT.</span><span className="strip-star">✳</span><span>MEHR DU.</span><span className="strip-star">✳</span><span>FOOD. MOVE. REPEAT.</span></div>
       <ChallengeTeaser />
-      <section className="philosophy section-wrap" id="philosophie"><Kicker>M³ SYSTEM</Kicker><div className="philosophy-grid"><h2>GESUNDHEIT IST<br />KEIN <span className="outline-type">ISOLIERTER</span><br /><span className="outline-type">MUSKEL.</span></h2><div className="philosophy-copy"><span className="small-star">✳</span><p>Drei Säulen. Feste Reihenfolge.<br />Kein Angebotskatalog.</p><p className="body-copy">Stoffwechsel, Bewegung und mentale Routinen bedingen einander. Der Einstieg ordnet dich in dieses System ein — du musst die Säule nicht vorher kennen.</p><Link className="text-link" to="/" hash="saeulen">Entdecke das M³ Prinzip <ArrowUpRight size={18} /></Link></div></div></section>
+      <section className="philosophy section-wrap" id="philosophie"><Kicker>M³ SYSTEM</Kicker><div className="philosophy-grid"><h2>GESUNDHEIT IST<br />KEIN <span className="outline-type">ISOLIERTER</span><br /><span className="outline-type">MUSKEL.</span></h2><div className="philosophy-copy"><span className="small-star">✳</span><p>Zwei Bereiche. Eine gemeinsame Basis.<br />Kein Angebotskatalog.</p><p className="body-copy">M¹ Metabolismus und M² Movement greifen ineinander. M³ Mental Performance ist die Philosophie, die alles verbindet — du musst deinen Baustein nicht vorher kennen.</p><Link className="text-link" to="/" hash="saeulen">Entdecke das M³ Prinzip <ArrowUpRight size={18} /></Link></div></div></section>
       <section className="pillars section-wrap" id="saeulen"><div className="section-heading"><div><Kicker>DREI SÄULEN. EIN SYSTEM.</Kicker><h2>SO ARBEITET<br /><span className="muted-heading">MICHÉL.</span></h2></div><p>Alles hängt zusammen.<br />Dein nächster Schritt beginnt dort,<br />wo dein Körper dich braucht.</p></div><div className="pillar-grid">{cards.map((p, index) => <Link className={`pillar-card pillar-${index}`} key={p.slug} to="/$slug" params={{ slug: p.slug }} aria-label={`${p.mark} ${p.title} entdecken`}><img {...imageProps(p.image, "(max-width: 600px) 90vw, 30vw")} alt={p.subtitle} loading="lazy" /><div className="card-shade" /><div className="card-top"><span>{p.mark}</span><span>{p.number} / 03</span></div><div className="card-bottom"><p>{p.label}</p><h3>{p.title}<span className="card-arrow"><ArrowUpRight size={25} /></span></h3><span className="card-subtitle">{p.subtitle}</span><div className="card-explore">Säule öffnen <ArrowUpRight size={16} /></div></div></Link>)}</div><div className="pillars-foot"><span>KEINE SCHABLONE. KEIN QUICK FIX. DEIN SYSTEM.</span><span>Leistung durch Gesundheit. <span className="text-primary">Nicht umgekehrt.</span></span></div></section>
-      <MovementFinder />
-      <section className="block section-wrap" id="module">
-        <div className="section-heading"><div><Kicker>ANGEBOTE NACH SÄULE</Kicker><h2>DEINE MÖGLICHKEITEN<br /><span className="muted-heading">MIT M³.</span></h2></div><p>Kostenlos orientieren. Individuell begleiten.<br />Umfang und Preis klären wir persönlich —<br />in M¹, M² und M³.</p></div>
-        {pillars.map((pillar) => (
-          <div className="module-group" key={pillar.id}>
-            <div className="module-group-head"><h3><em>{pillar.mark}</em> {pillar.name}</h3><Link className="text-link" to="/$slug" params={{ slug: pillar.slug }}>Säule öffnen <ArrowUpRight size={17} /></Link></div>
-            <div className="grid-4">{modules.filter((m) => m.pillar === pillar.id).sort(byTier).map((m) => <OfferCard key={m.slug} module={m} />)}</div>
-          </div>
-        ))}
-      </section>
+      <OfferConfigurator />
       <section className="block section-wrap">
         <Kicker>ABLAUF</Kicker>
         <h2 className="block-title">SO ARBEITEN WIR ZUSAMMEN.</h2>

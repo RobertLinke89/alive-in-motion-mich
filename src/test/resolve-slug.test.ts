@@ -14,7 +14,13 @@ describe("resolveSlug", () => {
     expect(resolveSlug("m2-check")?.canonical).toBe("movement");
   });
   it("opens modules and rejects unknown addresses", () => {
-    expect(resolveSlug("body-reset")).toEqual({ kind: "module", canonical: "body-reset" });
+    expect(resolveSlug("body-reset")).toEqual({ kind: "module", canonical: "stoffwechselbegleitung" });
+    expect(resolveSlug("darm-stoffwechselbegleitung")?.canonical).toBe("darmbegleitung");
     expect(resolveSlug("gibt-es-nicht")).toBeNull();
+  });
+  it("redirects all retired M³ packages to the philosophy", () => {
+    for (const slug of ["m3-check", "m3-sleep", "m3-routines", "m3-coaching", "m3-hold"]) {
+      expect(resolveSlug(slug)).toEqual({ kind: "pillar", canonical: "mental-performance" });
+    }
   });
 });

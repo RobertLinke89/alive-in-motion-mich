@@ -5,7 +5,6 @@ import { useServerFn } from "@tanstack/react-start";
 import { ArrowUpRight, Sparkles } from "lucide-react";
 import { wa } from "@/content/content";
 import { imageProps } from "@/content/images";
-import { Kicker } from "@/components/site";
 import { findMovement } from "@/lib/finder.functions";
 import { findOption, finderWhatsApp, GOAL_MAX, GOAL_MIN } from "@/lib/finder";
 
@@ -56,13 +55,8 @@ export function MovementFinder() {
   }
 
   return (
-    <section className="finder section-wrap block" id="finder" aria-labelledby="finder-title">
-      <div className="finder-intro">
-        <Kicker>KI-BEWEGUNGSFINDER</Kicker>
-        <h2 id="finder-title">WO FÄNGST<br /><span className="muted-heading">DU AN?</span></h2>
-        <p>Sag in deinen Worten, was du willst oder was dich bremst. Der Finder ordnet dich in M¹, M² oder M³ ein und zeigt dir das passende Angebot.</p>
-      </div>
-      <div className="finder-panel">
+    <div id="finder" className="finder-panel">
+        <p className="finder-description">Beschreib dein Ziel. Die KI schlägt einen Baustein oder die M³ Philosophie vor — die persönliche Einordnung übernimmt Michél.</p>
         <form onSubmit={submit}>
           <label htmlFor="finder-goal">Dein Ziel</label>
           <textarea id="finder-goal" value={goal} onChange={(e) => setGoal(e.target.value)} maxLength={GOAL_MAX} rows={4} placeholder="z. B. Ich will wieder schmerzfrei mit meinen Kindern toben können." />
@@ -80,7 +74,7 @@ export function MovementFinder() {
           {!finder.isPending && error && <div className="finder-error" role="alert"><p>{error}</p><a className="text-link" href={wa.talk} target="_blank" rel="noreferrer">Michél schreiben <ArrowUpRight size={17} /></a></div>}
           {!finder.isPending && answer && pick && (
             <article className="finder-card" ref={card}>
-              <div className="finder-media"><img {...imageProps(pick.image)} alt="" loading="lazy" /><span>{pick.priceLabel ?? "Säule"}</span></div>
+              <div className="finder-media"><img {...imageProps(pick.image)} alt="" loading="lazy" /><span>{pick.slug === "mental-performance" ? "Philosophie" : pick.kind === "module" ? "Individuell" : "Säule"}</span></div>
               <div className="finder-body">
                 <p className="offer-badge">DEINE EMPFEHLUNG · {pick.mark}</p>
                 <h3>{pick.title}</h3>
@@ -89,7 +83,7 @@ export function MovementFinder() {
                 <p className="finder-step"><strong>Dein erster Schritt</strong>{answer.firstStep}</p>
                 <p className="finder-note">Beim Öffnen von WhatsApp werden dein abgesendetes Ziel und diese Empfehlung in die Nachricht übernommen. Du kannst sie vor dem Senden bearbeiten.</p>
                 <div className="finder-links">
-                  <Link className="button-primary" to="/$slug" params={{ slug: pick.slug }}>{pick.kind === "pillar" ? "Säule öffnen" : "Angebot ansehen"} <ArrowUpRight size={19} /></Link>
+                  <Link className="button-primary" to="/$slug" params={{ slug: pick.slug }}>{pick.slug === "mental-performance" ? "Philosophie entdecken" : pick.kind === "pillar" ? "Säule öffnen" : "Angebot ansehen"} <ArrowUpRight size={19} /></Link>
                   <a className="text-link" href={finderWhatsApp(finder.variables ?? "", pick.title)} onClick={() => window.__lovableEvents?.track?.("project.contact_clicked", { channel: "whatsapp", source: "finder", offer: pick.slug })} target="_blank" rel="noreferrer">Mit Michél besprechen <ArrowUpRight size={17} /></a>
                 </div>
                 {second && <p className="finder-second">Auch passend: <Link to="/$slug" params={{ slug: second.slug }}>{second.title}</Link></p>}
@@ -97,7 +91,6 @@ export function MovementFinder() {
             </article>
           )}
         </div>
-      </div>
-    </section>
+    </div>
   );
 }

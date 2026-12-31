@@ -368,6 +368,63 @@ section.grid-2 { margin-top: 0; }
 @media(max-width:900px) { .page-hero { grid-template-columns: 1fr; } .page-hero-copy { padding: 54px 6%; } .page-hero-media { min-height: 0; aspect-ratio: 16 / 10; order: -1; } .split, .grid-2, .grid-3 { grid-template-columns: 1fr; gap: 17px; } .split { gap: 34px; } .steps, .steps-5 { grid-template-columns: 1fr; } .steps li, .steps-5 li:nth-child(n) { border-left: 0; border-top: 1px solid var(--border); } .steps li:first-child { border-top: 0; } .timeline li { grid-template-columns: 1fr; gap: 8px; } .footer-grid { grid-template-columns: 1fr 1fr; } .footer-grid > div { grid-column: 1 / -1; } .tile-media { grid-template-columns: 1fr; } .tile-media > img { min-height: 0; aspect-ratio: 16 / 9; } }
 @media(max-width:600px) { .grid-4 { grid-template-columns: 1fr; } .block, .block-plain { padding-top: 50px; padding-bottom: 50px; } .page-lead { font-size: 16px; } .module-group-head h3 { font-size: 30px; } .tile { padding: 24px; } .article-image { width: 100%; margin: 0; aspect-ratio: 16 / 10; } .article-body section p { font-size: 15px; } .price { font-size: 64px !important; } .spacer { height: 50px; } .mobile-nav { top: 74px; } }
 
+/* Gemeinsamer Angebotskonfigurator und KI-Finder */
+.configurator-tabs { margin-top: 32px; border: 1px solid var(--border); background: var(--card); }
+.configurator-tablist { display: flex; width: 100%; height: auto; justify-content: flex-start; gap: 0; padding: 0; border-radius: 0; border-bottom: 1px solid var(--border); background: var(--background); }
+.configurator-tab { gap: 10px; min-height: 62px; padding: 18px 26px; border-radius: 0; border-bottom: 3px solid transparent; color: var(--muted-foreground); font-size: 14px; }
+.configurator-tab[data-state="active"] { border-bottom-color: var(--primary); background: var(--card); color: var(--foreground); box-shadow: none; }
+.configurator-content { margin-top: 0; }
+.configurator-content[data-state="inactive"] { display: none; }
+.configurator-grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
+.configurator-choices { padding: 32px; }
+.configurator-choices fieldset { border: 0; margin: 0 0 28px; padding: 0; min-width: 0; }
+.configurator-choices legend { margin-bottom: 14px; font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; }
+.configurator-areas { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.configurator-areas button { text-align: left; padding: 16px; font-size: 12px; }
+.configurator-areas button span { display: block; font-family: var(--font-display); font-size: 34px; line-height: 1; margin-bottom: 9px; }
+.configurator-areas button, .configurator-options button { border: 1px solid var(--border); background: var(--background); cursor: pointer; transition: border-color .2s, background .2s; }
+.configurator-areas button[aria-pressed="true"], .configurator-options button[aria-pressed="true"] { border-color: var(--primary); background: color-mix(in srgb, var(--primary) 8%, var(--card)); }
+.configurator-areas button:hover, .configurator-options button:hover { border-color: var(--primary); }
+.configurator-options { display: grid; gap: 9px; }
+.configurator-options button { display: grid; grid-template-columns: 24px minmax(0, 1fr) 18px; align-items: center; gap: 12px; min-height: 55px; padding: 12px 16px; text-align: left; font-size: 14px; }
+.configurator-options svg { color: var(--primary); }
+.configurator-option-number { font-size: 10px; color: var(--muted-foreground); }
+.configurator-preview { border-left: 1px solid var(--border); min-width: 0; }
+.configurator-photo { position: relative; height: 220px; overflow: hidden; }
+.configurator-photo img { width: 100%; height: 100%; object-fit: cover; filter: saturate(1.4) contrast(1.06); }
+.configurator-photo > span { position: absolute; bottom: 16px; left: 24px; padding: 8px 12px; background: var(--primary); color: var(--primary-foreground); font-size: 10px; font-weight: 700; letter-spacing: 1px; }
+.configurator-preview-copy { padding: 26px 32px; }
+.configurator-preview-copy h3 { font-size: 38px; line-height: 1.05; }
+.configurator-preview-copy > p:not(.finder-note) { font-size: 14px; line-height: 1.7; margin-top: 10px; }
+.configurator-summary { color: var(--muted-foreground); }
+.configurator-price { display: block; margin-top: 18px; font-size: 11px; font-weight: 700; letter-spacing: .7px; text-transform: uppercase; }
+.configurator-links { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin-top: 18px; }
+.configurator-links .button-primary, .configurator-links .text-link { margin-top: 0; }
+.configurator-philosophy { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 24px; align-items: center; border-bottom: 1px solid var(--border); padding: 26px 0; }
+.configurator-mark { font-family: var(--font-display); font-size: 54px; line-height: 1; color: var(--primary); }
+.configurator-philosophy h3 { font-size: 26px; line-height: 1.1; }
+.configurator-philosophy p { font-size: 13px; line-height: 1.7; color: var(--muted-foreground); margin-top: 8px; max-width: 650px; }
+.configurator-philosophy .text-link { margin: 0; }
+.configurator-content .finder-panel { border: 0; }
+.finder-description { font-size: 14px; line-height: 1.7; color: var(--muted-foreground); margin-bottom: 20px; }
+@media(max-width:900px) {
+  .configurator-grid { grid-template-columns: 1fr 1fr; }
+  .configurator-choices, .configurator-preview-copy { padding: 24px; }
+  .configurator-philosophy { grid-template-columns: auto minmax(0, 1fr); }
+  .configurator-philosophy .text-link { grid-column: 2; }
+}
+@media(max-width:700px) {
+  .configurator-grid { grid-template-columns: 1fr; }
+  .configurator-tab { flex: 1; white-space: normal; padding: 14px 10px; gap: 7px; font-size: 12px; }
+  .configurator-tab svg { flex-shrink: 0; width: 16px; }
+  .configurator-choices { padding: 22px; }
+  .configurator-preview { border-left: 0; border-top: 1px solid var(--border); }
+  .configurator-preview-copy { padding: 22px; }
+  .configurator-preview-copy h3 { font-size: 32px; }
+  .configurator-photo { height: 190px; }
+  .configurator-links .button-primary { width: 100%; justify-content: space-between; font-size: 11px; }
+  .configurator-philosophy { gap: 16px; }
+}
 /* KI-Bewegungsfinder */
 .finder { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr); gap: 60px; align-items: start; }
 .finder-intro h2 { font-size: 60px; line-height: 1; letter-spacing: -.5px; margin-top: 23px; }

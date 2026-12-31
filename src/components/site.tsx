@@ -20,7 +20,7 @@ export function SiteHeader() {
   const links = (
     <>
       <Link to="/" hash="saeulen" onClick={close}>System{open && <ArrowUpRight />}</Link>
-      <Link to="/" hash="module" onClick={close}>Module{open && <ArrowUpRight />}</Link>
+      <Link to="/" hash="module" onClick={close}>Konfigurator{open && <ArrowUpRight />}</Link>
       <Link className="nav-challenge" to="/90-tage-challenge" onClick={close}>90-Tage-Challenge{open && <ArrowUpRight />}</Link>
       <Link to="/blog" onClick={close}>Journal{open && <ArrowUpRight />}</Link>
       <Link to="/ueber-mich" onClick={close}>Michél{open && <ArrowUpRight />}</Link>

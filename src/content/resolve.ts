@@ -6,6 +6,10 @@ const aliases: Record<string, string> = {
   biomechanics: "movement", biomechanik: "movement", m2: "movement",
   "m2-check": "movement", "m2-mobility": "movement", "m2-athlete": "movement",
   mental: "mental-performance", mindset: "mental-performance", m3: "mental-performance",
+  "body-reset": "stoffwechselbegleitung",
+  "darm-stoffwechselbegleitung": "darmbegleitung",
+  "m3-check": "mental-performance", "m3-sleep": "mental-performance",
+  "m3-routines": "mental-performance", "m3-coaching": "mental-performance", "m3-hold": "mental-performance",
 };
 
 export type Resolved = { kind: "pillar" | "module"; canonical: string };
