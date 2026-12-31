@@ -1,5 +1,16 @@
+import dimensions from "./image-dimensions.json";
 // Maps the image paths used in the content files to the uploaded site assets.
 const assets = import.meta.glob<{ url: string }>("../assets/site/*.asset.json", { eager: true, import: "default" });
+const retinaAssets = import.meta.glob<{ url: string }>("../assets/site/retina/*.asset.json", { eager: true, import: "default" });
+const variants = new Map<string, { url: string; width: number }[]>();
+for (const [path, asset] of Object.entries(retinaAssets)) {
+  const match = /\/([^/]+)-(\d+)\.webp\.asset\.json$/.exec(path);
+  if (!match?.[1] || !match[2]) continue;
+  const list = variants.get(match[1]) ?? [];
+  list.push({ url: asset.url, width: Number(match[2]) });
+  variants.set(match[1], list);
+}
+for (const list of variants.values()) list.sort((a, b) => a.width - b.width);
 
 const byName = new Map<string, string>();
 for (const [path, asset] of Object.entries(assets)) {
@@ -9,5 +20,17 @@ for (const [path, asset] of Object.entries(assets)) {
 
 export function img(path: string): string {
   const name = path.split("/").pop() ?? "";
-  return byName.get(name) ?? "";
+  return variants.get(name)?.at(-1)?.url ?? byName.get(name) ?? "";
+}
+
+// The browser selects enough pixels for the displayed width and its pixel density.
+export function imageProps(path: string, sizes = "(max-width: 600px) max(100vw, 760px), max(50vw, 1000px)") {
+  const name = path.split("/").pop() ?? "";
+  const list = variants.get(name);
+  const size = (dimensions as Record<string, { width: number; height: number }>)[name];
+  return {
+    src: img(path),
+    ...(size ?? {}),
+    ...(list ? { srcSet: list.map((item) => `${item.url} ${item.width}w`).join(", "), sizes } : {}),
+  };
 }

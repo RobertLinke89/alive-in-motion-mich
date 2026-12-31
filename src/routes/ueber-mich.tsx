@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { about } from "@/content/content";
-import { img } from "@/content/images";
+import { imageProps } from "@/content/images";
 import { CtaBand, CtaRow, Kicker, PageHero } from "@/components/site";
 
 export const Route = createFileRoute("/ueber-mich")({
@@ -38,7 +38,7 @@ function About() {
         <div className="grid-4">{about.values.map((v, i) => <div className="tile" key={v.title}><span className="tile-number">0{i + 1}</span><h3>{v.title}</h3><p>{v.text}</p></div>)}</div>
       </section>
       <section className="coach-section">
-        <div className="coach-image"><img src={img("/images/michel-trainer.jpg")} alt="Michél Meier beim Training" loading="lazy" /><span className="image-caption">2006 / 2007 · IDO WORLD CHAMPION</span></div>
+        <div className="coach-image"><img {...imageProps("/images/michel-trainer.jpg")} alt="Michél Meier beim Training" loading="lazy" /><span className="image-caption">2006 / 2007 · IDO WORLD CHAMPION</span></div>
         <div className="coach-copy"><Kicker>AUTHENTIZITÄT</Kicker><h2 className="experience-title">Hinter M³ steckt mehr als Training.</h2><p className="body-copy">Michél ist kein Trainer, der ein System von der Stange verkauft. Er kommt aus 30+ Jahren Bewegung &amp; Erfahrung: Breakdance, Bühne, Weltmeisterschaft — und aus dem Leben dazwischen. Alleinerziehender Vater. Ein Bandscheibenvorfall im Halswirbelbereich, der ihn fast gestoppt hätte. Jahre, in denen Disziplin allein nicht mehr gereicht hat.</p><p className="body-copy">Genau deshalb sitzt M³. Er kennt den Moment, in dem der Körper nicht mitzieht, obwohl der Kopf will. Und er kennt den anderen: wenn jemand Verständnis braucht — und wann einen klaren Impuls. Ohne Dogma. Ohne Show. Mit dem Ziel, dass du irgendwann ohne ihn weiterkommst.</p><p className="hero-quote">„{about.quote}“</p><p className="body-copy">IDO World Champion · Master Personal Trainer i. A. · 30+ Jahre Bewegung</p></div>
       </section>
       <div className="spacer" />

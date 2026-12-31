@@ -3,7 +3,7 @@ import { useState, type ReactNode } from "react";
 import { ArrowUpRight, Menu, Minus, Plus, X } from "lucide-react";
 import { contact, modules, pillars, wa } from "@/content/content";
 import type { posts } from "@/content/posts";
-import { img } from "@/content/images";
+import { imageProps } from "@/content/images";
 
 export type Pillar = (typeof pillars)[number];
 export type Module = (typeof modules)[number];
@@ -89,7 +89,7 @@ export function PageHero({ kicker, title, lead, image, alt, children }: { kicker
         {lead && <p className="page-lead">{lead}</p>}
         {children}
       </div>
-      {image && <div className="page-hero-media"><img src={img(image)} alt={alt ?? ""} fetchPriority="high" /></div>}
+      {image && <div className="page-hero-media"><img {...imageProps(image)} alt={alt ?? ""} fetchPriority="high" /></div>}
     </section>
   );
 }
@@ -120,7 +120,7 @@ export function Faq({ items }: { items: readonly { q: string; a: string }[] }) {
 export function OfferCard({ module }: { module: Module }) {
   return (
     <Link className="offer-card" to="/$slug" params={{ slug: module.slug }}>
-      <div className="offer-media"><img src={img(module.image)} alt="" loading="lazy" /><span>{module.priceLabel}</span></div>
+      <div className="offer-media"><img {...imageProps(module.image, "(max-width: 600px) 90vw, (max-width: 1000px) 45vw, 30vw")} alt="" loading="lazy" /><span>{module.priceLabel}</span></div>
       <div className="offer-body">
         <p className="offer-badge">{module.badge}</p>
         <h3>{module.title}</h3>
@@ -135,7 +135,7 @@ export function PostCard({ post }: { post: Post }) {
   const pillar = pillars.find((p) => p.id === post.pillar);
   return (
     <Link className="offer-card" to="/blog/$slug" params={{ slug: post.slug }}>
-      <div className="offer-media"><img src={img(post.image)} alt="" loading="lazy" />{pillar && <span>{pillar.mark} {pillar.name}</span>}</div>
+      <div className="offer-media"><img {...imageProps(post.image, "(max-width: 600px) 90vw, (max-width: 1000px) 45vw, 30vw")} alt="" loading="lazy" />{pillar && <span>{pillar.mark} {pillar.name}</span>}</div>
       <div className="offer-body">
         <p className="offer-badge">{formatDate(post.date)} · {post.minutes} Min.</p>
         <h3>{post.title}</h3>

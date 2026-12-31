@@ -5,4 +5,4 @@ Alle Seitenfotos sind in frischer, full-spectrum Farbfassung ersetzt (Orange-Dom
 - Englische Sprachversion aus dem Repo ist nicht übernommen.
 
 # Aktueller Auftrag
-- Übrige Seitenfotos in Retina-Auflösung erstellen und ausliefern; wartet auf Freigabe der geschätzten 16 Credits für die Neuberechnung.
+- Erledigt: 31 übrige Seitenfotos hochauflösend neu berechnet, als WebP in 960/1920/3200 px ausgeliefert; automatische Retina-Auswahl auf Startseite, drei Säulen, Über Michél, Journal und Artikel auf Desktop/Handy geprüft.

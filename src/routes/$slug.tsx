@@ -3,7 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import { audience, audits, compass, faqs, modules, pillars, startProof, wa } from "@/content/content";
 import { posts } from "@/content/posts";
 import { byTier } from "@/content/tierSort";
-import { img } from "@/content/images";
+import { imageProps } from "@/content/images";
 import { resolveSlug } from "@/content/resolve";
 import { CtaBand, CtaRow, Faq, Kicker, OfferCard, PageError, PageHero, PageNotFound, PostCard, type Module, type Pillar } from "@/components/site";
 
@@ -69,7 +69,7 @@ function PillarView({ pillar }: { pillar: Pillar }) {
       {audit && (
         <section className="section-wrap block grid-2" id="einstieg">
           <div className="tile tile-accent"><span className="tile-badge">{audit.badge}</span><h3>{audit.title}</h3><p>{audit.text}</p><p><strong>{audit.focus}</strong></p><ul className="check-list">{audit.points.map((p) => <li key={p}><ArrowUpRight size={17} />{p}</li>)}</ul></div>
-          {entry && <div className="tile tile-media"><img src={img(entry.image)} alt="" loading="lazy" /><div><span className="tile-badge">WANN DIESE SÄULE ZUERST KOMMT</span><h3>{entry.title}</h3><p>{entry.text}</p></div></div>}
+          {entry && <div className="tile tile-media"><img {...imageProps(entry.image)} alt="" loading="lazy" /><div><span className="tile-badge">WANN DIESE SÄULE ZUERST KOMMT</span><h3>{entry.title}</h3><p>{entry.text}</p></div></div>}
         </section>
       )}
       <section className="section-wrap block" id="module">
@@ -78,10 +78,10 @@ function PillarView({ pillar }: { pillar: Pillar }) {
       </section>
       <section className="section-wrap block">
         <Kicker>GRUNDLAGE</Kicker><h2 className="block-title">WAS WIR ZUGRUNDE LEGEN.</h2>
-        <div className="grid-4">{pillar.science.map((s) => <div className="tile tile-photo" key={s.title}><img src={img(s.image)} alt="" loading="lazy" /><h3>{s.title}</h3><p>{s.text}</p></div>)}</div>
+        <div className="grid-4">{pillar.science.map((s) => <div className="tile tile-photo" key={s.title}><img {...imageProps(s.image)} alt="" loading="lazy" /><h3>{s.title}</h3><p>{s.text}</p></div>)}</div>
       </section>
       <section className="coach-section">
-        <div className="coach-image"><img src={img(pillar.experience.image)} alt="Michél Meier" loading="lazy" /><span className="image-caption">ERFAHRUNG · MICHÉL MEIER</span></div>
+        <div className="coach-image"><img {...imageProps(pillar.experience.image)} alt="Michél Meier" loading="lazy" /><span className="image-caption">ERFAHRUNG · MICHÉL MEIER</span></div>
         <div className="coach-copy"><Kicker>PRAXIS-ERFAHRUNG</Kicker><h2 className="experience-title">{pillar.experience.title}</h2><p className="body-copy">{pillar.experience.text}</p><p className="hero-quote">„{pillar.experience.quote}“</p><Link to="/ueber-mich" className="text-link">Mehr über Michél <ArrowUpRight size={19} /></Link></div>
       </section>
       <section className="section-wrap block-plain">
@@ -91,7 +91,7 @@ function PillarView({ pillar }: { pillar: Pillar }) {
       {proofs.length > 0 && (
         <section className="section-wrap block">
           <Kicker>BEGRÜNDUNG</Kicker><h2 className="block-title">WARUM DAS STIMMT.</h2>
-          <div className="grid-2">{proofs.map((p) => <div className="tile tile-media" key={p.title}><img src={img(p.image)} alt="" loading="lazy" /><div><h3>{p.title}</h3><p>{p.text}</p></div></div>)}</div>
+          <div className="grid-2">{proofs.map((p) => <div className="tile tile-media" key={p.title}><img {...imageProps(p.image)} alt="" loading="lazy" /><div><h3>{p.title}</h3><p>{p.text}</p></div></div>)}</div>
         </section>
       )}
       {people.length > 0 && (
@@ -99,7 +99,7 @@ function PillarView({ pillar }: { pillar: Pillar }) {
           <Kicker>ZIELGRUPPEN UND PRAXIS</Kicker><h2 className="block-title">FÜR WEN DIESE SÄULE GEBAUT IST.</h2>
           <div className="grid-2">{people.map((p) => (
             <div className="tile" key={p.title}>
-              <div className="persona"><img src={img(p.image)} alt={p.persona} loading="lazy" /><div><span className="tile-badge">{p.persona}</span><h3>{p.title}</h3></div></div>
+              <div className="persona"><img {...imageProps(p.image)} alt={p.persona} loading="lazy" /><div><span className="tile-badge">{p.persona}</span><h3>{p.title}</h3></div></div>
               <div className="chat"><p className="chat-client">{p.dailyLife}</p><p className="chat-michel">{p.approach}</p></div>
             </div>
           ))}</div>

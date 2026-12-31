@@ -4,7 +4,7 @@ import { Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { ArrowUpRight, Sparkles } from "lucide-react";
 import { wa } from "@/content/content";
-import { img } from "@/content/images";
+import { imageProps } from "@/content/images";
 import { Kicker } from "@/components/site";
 import { findMovement } from "@/lib/finder.functions";
 import { findOption, GOAL_MAX, GOAL_MIN } from "@/lib/finder";
@@ -79,7 +79,7 @@ export function MovementFinder() {
           {!finder.isPending && error && <div className="finder-error" role="alert"><p>{error}</p><a className="text-link" href={wa.talk} target="_blank" rel="noreferrer">Michél schreiben <ArrowUpRight size={17} /></a></div>}
           {!finder.isPending && answer && pick && (
             <article className="finder-card" ref={card}>
-              <div className="finder-media"><img src={img(pick.image)} alt="" loading="lazy" /><span>{pick.priceLabel ?? "Säule"}</span></div>
+              <div className="finder-media"><img {...imageProps(pick.image)} alt="" loading="lazy" /><span>{pick.priceLabel ?? "Säule"}</span></div>
               <div className="finder-body">
                 <p className="offer-badge">DEINE EMPFEHLUNG · {pick.mark}</p>
                 <h3>{pick.title}</h3>
