@@ -76,14 +76,20 @@ export const legal: Record<"imprint" | "privacy", LegalPage> = {
         {
           h: 'Hosting',
           p: [
-            'Die Website wird bei Vercel Inc., 440 Terry Avenue North, Seattle, WA 98109, USA, bereitgestellt. Beim Aufruf entstehen serverseitige Protokolldaten (z. B. IP-Adresse, Zeitpunkt, aufgerufene Seite, Browser). Das ist technisch nötig, um die Seite auszuliefern und Angriffe abzuwehren. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO.',
-            'Vercel kann Daten in den USA verarbeiten. Soweit erforderlich, stützt sich das auf Standardvertragsklauseln der EU-Kommission.',
+            'Die Website wird über die Lovable-Plattform bereitgestellt. Beim Aufruf entstehen serverseitige Protokolldaten (z. B. IP-Adresse, Zeitpunkt, aufgerufene Seite, Browser). Das ist technisch nötig, um die Seite auszuliefern und Angriffe abzuwehren. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO.',
           ],
         },
         {
           h: 'Schriftarten',
           p: [
-            'Diese Seite lädt die Schrift „Plus Jakarta Sans“ von Google Fonts. Dabei kann deine IP-Adresse an Google Ireland Limited bzw. Google LLC (USA) übermittelt werden. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (einheitliche, schnelle Darstellung).',
+            'Diese Seite lädt die Schriften „Barlow Condensed“ und „DM Sans“ von Google Fonts. Dabei kann deine IP-Adresse an Google Ireland Limited bzw. Google LLC (USA) übermittelt werden. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (einheitliche, schnelle Darstellung).',
+          ],
+        },
+        {
+          h: 'KI-Bewegungsfinder',
+          p: [
+            'Wenn du den KI-Bewegungsfinder nutzt, wird der von dir eingegebene Text zu deinem Ziel oder deinem Anliegen an den Lovable AI Gateway übermittelt und dort von einem KI-Modell verarbeitet, um dir eine passende Säule oder ein passendes Modul vorzuschlagen. Die Verarbeitung erfolgt nur, wenn du den Finder absendest.',
+            'Bitte gib dabei keine sensiblen oder unnötigen personenbezogenen Daten ein. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer benutzerfreundlichen Orientierung auf der Website).',
           ],
         },
         {
