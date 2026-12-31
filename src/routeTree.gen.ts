@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as SlugRouteImport } from './routes/$slug'
+import { Route as R90TageChallengeRouteImport } from './routes/90-tage-challenge'
 import { Route as BuchenRouteImport } from './routes/buchen'
 import { Route as DatenschutzRouteImport } from './routes/datenschutz'
 import { Route as ImpressumRouteImport } from './routes/impressum'
@@ -29,6 +30,11 @@ const IndexRoute = IndexRouteImport.update({
 const SlugRoute = SlugRouteImport.update({
   id: '/$slug',
   path: '/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const R90TageChallengeRoute = R90TageChallengeRouteImport.update({
+  id: '/90-tage-challenge',
+  path: '/90-tage-challenge',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BuchenRoute = BuchenRouteImport.update({
@@ -80,6 +86,7 @@ const BlogSlugRoute = BlogSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/$slug': typeof SlugRoute
+  '/90-tage-challenge': typeof R90TageChallengeRoute
   '/buchen': typeof BuchenRoute
   '/datenschutz': typeof DatenschutzRoute
   '/impressum': typeof ImpressumRoute
@@ -93,6 +100,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/$slug': typeof SlugRoute
+  '/90-tage-challenge': typeof R90TageChallengeRoute
   '/buchen': typeof BuchenRoute
   '/datenschutz': typeof DatenschutzRoute
   '/impressum': typeof ImpressumRoute
@@ -107,6 +115,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/$slug': typeof SlugRoute
+  '/90-tage-challenge': typeof R90TageChallengeRoute
   '/buchen': typeof BuchenRoute
   '/datenschutz': typeof DatenschutzRoute
   '/impressum': typeof ImpressumRoute
@@ -122,6 +131,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/$slug'
+    | '/90-tage-challenge'
     | '/buchen'
     | '/datenschutz'
     | '/impressum'
@@ -135,6 +145,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/$slug'
+    | '/90-tage-challenge'
     | '/buchen'
     | '/datenschutz'
     | '/impressum'
@@ -148,6 +159,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/$slug'
+    | '/90-tage-challenge'
     | '/buchen'
     | '/datenschutz'
     | '/impressum'
@@ -162,6 +174,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   SlugRoute: typeof SlugRoute
+  R90TageChallengeRoute: typeof R90TageChallengeRoute
   BuchenRoute: typeof BuchenRoute
   DatenschutzRoute: typeof DatenschutzRoute
   ImpressumRoute: typeof ImpressumRoute
@@ -187,6 +200,13 @@ declare module '@tanstack/react-router' {
       path: '/$slug'
       fullPath: '/$slug'
       preLoaderRoute: typeof SlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/90-tage-challenge': {
+      id: '/90-tage-challenge'
+      path: '/90-tage-challenge'
+      fullPath: '/90-tage-challenge'
+      preLoaderRoute: typeof R90TageChallengeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/buchen': {
@@ -258,6 +278,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   SlugRoute: SlugRoute,
+  R90TageChallengeRoute: R90TageChallengeRoute,
   BuchenRoute: BuchenRoute,
   DatenschutzRoute: DatenschutzRoute,
   ImpressumRoute: ImpressumRoute,

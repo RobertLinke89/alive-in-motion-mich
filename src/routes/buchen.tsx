@@ -3,6 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { contact } from "@/content/content";
 import { ContactForm } from "@/components/contact-form";
+import { ChallengeTeaser } from "@/components/challenge";
 import { Faq, Kicker, PageHero } from "@/components/site";
 
 export const Route = createFileRoute("/buchen")({
@@ -55,6 +56,7 @@ function Booking() {
         <div className="tile"><span className="tile-badge">DER 30-TAGE-ABLAUF</span><h3>Strukturierter Fahrplan, null Raten</h3><p>Jeder Tag hat ein klares Ziel – von der Diagnostik bis zur gefestigten Routine:</p><ul className="detail-list">{roadmap.map((i) => <li key={i.t}><strong>{i.t}</strong><span>{i.d}</span></li>)}</ul></div>
       </section>
       <ContactForm source="booking" />
+      <ChallengeTeaser />
       <section className="faq-section section-wrap block"><div><Kicker>HÄUFIGE FRAGEN</Kicker><h2>WICHTIGE<br /><span className="muted-heading">RAHMENBEDINGUNGEN.</span></h2></div><Faq items={questions} /></section>
     </>
   );

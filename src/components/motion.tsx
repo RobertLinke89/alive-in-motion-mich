@@ -10,6 +10,7 @@ const REVEAL = [
   ".final-cta h2", ".final-cta .button-dark", ".final-cta > p",
   ".tile", ".timeline li", ".page-text", ".article-image", ".article-body section", ".legal article", ".channels a",
   ".footer-grid > *",
+  ".challenge-teaser-copy", ".challenge-teaser-media", ".challenge-planner", ".challenge-details", ".challenge-price-copy", ".challenge-included",
 ].join(",");
 
 type Anime = typeof import("animejs");

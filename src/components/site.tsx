@@ -21,6 +21,7 @@ export function SiteHeader() {
     <>
       <Link to="/" hash="saeulen" onClick={close}>System{open && <ArrowUpRight />}</Link>
       <Link to="/" hash="module" onClick={close}>Module{open && <ArrowUpRight />}</Link>
+      <Link className="nav-challenge" to="/90-tage-challenge" onClick={close}>90-Tage-Challenge{open && <ArrowUpRight />}</Link>
       <Link to="/blog" onClick={close}>Journal{open && <ArrowUpRight />}</Link>
       <Link to="/ueber-mich" onClick={close}>Michél{open && <ArrowUpRight />}</Link>
       <Link to="/kontakt" onClick={close}>Kontakt{open && <ArrowUpRight />}</Link>
@@ -58,6 +59,7 @@ export function SiteFooter() {
           <a href={wa.talk} target="_blank" rel="noreferrer">WhatsApp Erstgespräch</a>
           <Link to="/kontakt">Kontakt</Link>
           <Link to="/buchen">Erstgespräch & Begleitung</Link>
+          <Link to="/90-tage-challenge">90-Tage-Challenge · 99 €/Monat</Link>
           <Link to="/ueber-mich">Über Michél</Link>
         </nav>
         <nav aria-label="Social Media">
@@ -99,6 +101,7 @@ export function CtaRow({ waHref = wa.talk, waLabel = "Schreib mir" }: { waHref?:
     <div className="cta-row">
       <a className="button-primary" href={waHref} target="_blank" rel="noreferrer">{waLabel} <ArrowUpRight size={19} /></a>
       <a className="text-link" href={contact.cal} target="_blank" rel="noreferrer">30 Min. Slot buchen (Cal.com) <ArrowUpRight size={17} /></a>
+      <Link className="text-link" to="/90-tage-challenge">90-Tage-Challenge <ArrowUpRight size={17} /></Link>
     </div>
   );
 }
@@ -153,6 +156,7 @@ export function CtaBand({ lead = "20 Minuten. Einordnung, Priorität, nächster 
       <h2>BEREIT, DEINE <span>GESUNDHEIT</span><br />NEU ZU STRUKTURIEREN?</h2>
       <a className="button-dark" href={wa.talk} target="_blank" rel="noreferrer">Kostenloses Erstgespräch <ArrowUpRight size={22} /></a>
       <p>{lead} <a className="cta-inline" href={contact.cal} target="_blank" rel="noreferrer">30 Min. Slot buchen (Cal.com) →</a></p>
+      <p>Lieber gemeinsam starten? <Link className="cta-inline" to="/90-tage-challenge">90-Tage-Challenge · 99 €/Monat →</Link></p>
       <span className="cta-decoration" aria-hidden="true">✳</span>
     </section>
   );
