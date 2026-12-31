@@ -63,7 +63,7 @@ function setup({ animate, createAnimatable }: Anime) {
   undo.push(() => { window.removeEventListener("scroll", onJump); cancelAnimationFrame(queued); observer.disconnect(); for (const el of [...waiting]) release(el); });
 
   // Slowly turning stars.
-  const stars = document.querySelectorAll<HTMLElement>(".strip-star, .small-star");
+  const stars = document.querySelectorAll<HTMLElement>(".small-star");
   if (stars.length) {
     const spin = animate(stars, { rotate: 360, duration: 9000, loop: true, ease: "linear" });
     undo.push(() => { spin.revert(); });
